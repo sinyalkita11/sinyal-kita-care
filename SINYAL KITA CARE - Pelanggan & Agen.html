@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINYAL KITA CARE - Pelanggan &amp; Agen</title>
+    <style>
+        /* =====================================================================
+           CSS BAWAAN MANDIRI (RESPONSIF MOBILE-FIRST & ANTI-RUSAK TANPA CDN)
+           ===================================================================== */
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-indigo-soft: #eef2ff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-indigo: #312e81;
+            --brand-primary: #2563eb;
+            --brand-secondary: #4338ca;
+            --brand-dark: #1e1b4b;
+            --border-light: #e2e8f0;
+            --border-indigo: #c7d2fe;
+            --success-bg: #dcfce7;
+            --success-text: #15803d;
+            --warning-bg: #fef3c7;
+            --warning-text: #b45309;
+            --info-bg: #dbeafe;
+            --info-text: #1d4ed8;
+            --danger-bg: #fee2e2;
+            --danger-text: #b91c1c;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px rgba(30, 27, 75, 0.08);
+            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.16);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.22s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* =====================================================================
+           HEADER & NAVIGASI
+           ===================================================================== */
+        .site-header {
+            background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-secondary) 55%, var(--brand-primary) 100%);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 6px 20px rgba(30, 27, 75, 0.22);
+        }
+
+        .header-inner {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 14px 16px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .header-inner {
+                padding: 16px 24px;
+            }
+            .header-top {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ffffff;
+        }
+
+        .brand-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #ffffff;
+        }
+
+        .brand-title span {
+            color: #7dd3fc;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #e0e7ff;
+            margin-top: 2px;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 11px;
+            font-weight: 600;
+            color: #f8fafc;
+            max-width: 100%;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .status-dot.cloud {
+            background-color: #4ade80;
+        }
+
+        .status-dot.local {
+            background-color: #7dd3fc;
+        }
+
+        .status-dot.connecting {
+            background-color: #fbbf24;
+            animation: pulseDot 1.3s infinite;
+        }
+
+        .voucher-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 5px 8px 5px 7px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            max-width: 100%;
+        }
+
+        .voucher-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: #7dd3fc;
+            color: var(--brand-dark);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .voucher-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            max-width: 175px;
+        }
+
+        .voucher-code-label {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .voucher-sub-label {
+            font-size: 10px;
+            color: #dbeafe;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-logout-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            background: rgba(244, 63, 94, 0.22);
+            border: 1px solid rgba(254, 205, 211, 0.35);
+            color: #ffe4e6;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.18s ease;
+        }
+
+        .btn-logout-chip:hover {
+            background: rgba(244, 63, 94, 0.36);
+        }
+
+        .tab-nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+            padding: 6px;
+            border-radius: var(--radius-md);
+            background: rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: #e0e7ff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* =====================================================================
+           GERBANG MASUK KODE VOUCHER (SEBELUM MASUK DASBOR)
+           ===================================================================== */
+        .login-gate-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px 36px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-indigo);
+            border-radius: var(--radius-xl);
+            padding: 24px 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 640px) {
+            .login-card {
+                padding: 34px 30px;
+            }
+        }
+
+        .login-top-center {
+            text-align: center;
+        }
+
+        .login-badge-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+        }
+
+        .login-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--bg-indigo-soft);
+            color: var(--brand-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .login-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .login-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .voucher-sample-box {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+        }
+
+        .voucher-sample-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .voucher-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .btn-sample-code {
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-indigo);
+            background: #ffffff;
+            color: var(--brand-secondary);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sample-code:hover {
+            background: var(--bg-indigo-soft);
+            border-color: var(--brand-primary);
+            color: var(--brand-dark);
+        }
+
+        .alert-error {
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: var(--radius-md);
+            background: var(--danger-bg);
+            border: 1px solid #fecaca;
+            color: var(--danger-text);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+        }
+
+        /* =====================================================================
+           KONTEN UTAMA DASBOR & FORMULIR
+           ===================================================================== */
+        .main-container {
+            flex: 1;
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .main-container {
+                padding: 28px 24px 40px;
+            }
+        }
+
+        .hero-banner {
+            background: linear-gradient(120deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+
+        .hero-banner-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-banner h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .hero-banner p {
+            font-size: 12.5px;
+            color: #e0e7ff;
+            margin-top: 4px;
+        }
+
+        .surface-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-indigo);
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 640px) {
+            .surface-card {
+                padding: 28px;
+            }
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .field-hint {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .req-star {
+            color: #e11d48;
+        }
+
+        .reporter-toggle {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            padding: 6px;
+            border-radius: var(--radius-md);
+            background: var(--bg-indigo-soft);
+            border: 1px solid var(--border-indigo);
+        }
+
+        .reporter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .reporter-btn.active {
+            background: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            border-color: var(--border-indigo);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon-left {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px 10px 38px;
+            border-radius: var(--radius-md);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .form-control.uppercase-code {
+            text-transform: uppercase;
+            font-weight: 700;
+            background: #f8faff;
+            border-color: var(--border-indigo);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            letter-spacing: 0.03em;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        textarea.form-control {
+            padding: 12px 14px;
+            min-height: 106px;
+            resize: vertical;
+        }
+
+        /* =====================================================================
+           KARTU KOLOM DETAIL KELUHAN MODERN & INTERAKTIF
+           ===================================================================== */
+        .complaint-card {
+            border: 1px solid var(--border-indigo);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .complaint-card:focus-within {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .complaint-card.invalid {
+            border-color: #f43f5e;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
+        }
+
+        .complaint-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .complaint-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .complaint-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--bg-indigo-soft);
+            color: var(--brand-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .complaint-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .complaint-tip {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .badge-required {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .quick-tags-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-tags-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .quick-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .quick-tag-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border-indigo);
+            background: #ffffff;
+            color: var(--brand-secondary);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quick-tag-btn:hover {
+            background: var(--bg-indigo-soft);
+            border-color: var(--brand-primary);
+            color: var(--brand-dark);
+        }
+
+        .quick-tag-btn:active {
+            transform: scale(0.97);
+        }
+
+        .complaint-textarea {
+            width: 100%;
+            min-height: 120px;
+            max-height: 280px;
+            padding: 13px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 14px;
+            font-family: inherit;
+            line-height: 1.55;
+            resize: vertical;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .complaint-textarea:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .complaint-textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .complaint-footer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 2px;
+        }
+
+        .complaint-meta-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .char-counter {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .quality-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .quality-pill.short {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .quality-pill.medium {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+        }
+
+        .quality-pill.good {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .btn-clear-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #fecaca;
+            background: #fff1f2;
+            color: var(--danger-text);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-clear-text:hover {
+            background: #ffe4e6;
+        }
+
+        .urgency-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .urgency-option {
+            position: relative;
+            cursor: pointer;
+            display: block;
+        }
+
+        .urgency-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .urgency-box {
+            padding: 11px 8px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.16s ease;
+        }
+
+        .urgency-option input:checked + .urgency-box.low {
+            border-color: #10b981;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .urgency-option input:checked + .urgency-box.mid {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            color: #b45309;
+        }
+
+        .urgency-option input:checked + .urgency-box.high {
+            border-color: #f43f5e;
+            background: #fff1f2;
+            color: #be123c;
+        }
+
+        .btn-primary {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(67, 56, 202, 0.22);
+            transition: transform 0.12s ease, opacity 0.18s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            opacity: 0.96;
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.16s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-subtle);
+        }
+
+        .btn-danger-soft {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #fecaca;
+            background: #fff1f2;
+            color: var(--danger-text);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.16s ease;
+        }
+
+        .btn-danger-soft:hover {
+            background: #ffe4e6;
+        }
+
+        /* =====================================================================
+           CEK STATUS & RIWAYAT LAPORAN DI HP INI
+           ===================================================================== */
+        .search-form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .search-form-row {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .search-input-flex {
+            flex: 1;
+        }
+
+        .btn-search-submit {
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: var(--brand-secondary);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-search-submit:hover {
+            background: var(--brand-dark);
+        }
+
+        .empty-box {
+            background: var(--bg-surface);
+            border: 1.5px dashed var(--border-indigo);
+            border-radius: var(--radius-lg);
+            padding: 32px 18px;
+            text-align: center;
+        }
+
+        .empty-icon-circle {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 10px;
+            border-radius: 14px;
+            background: var(--bg-indigo-soft);
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        @media (min-width: 640px) {
+            .history-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .history-title-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .history-icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--bg-indigo-soft);
+            color: var(--brand-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .count-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--bg-indigo-soft);
+            color: var(--brand-indigo);
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .history-list {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .report-item-card {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            padding: 14px 16px;
+        }
+
+        .result-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-indigo);
+            border-radius: var(--radius-lg);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 640px) {
+            .result-card {
+                padding: 22px 24px;
+            }
+        }
+
+        .card-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .ticket-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--brand-dark);
+        }
+
+        .meta-date {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge.pending {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+        }
+
+        .badge.progress {
+            background: var(--info-bg);
+            color: var(--info-text);
+        }
+
+        .badge.done {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .badge.high {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .badge.mid {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+        }
+
+        .badge.low {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .info-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px 16px;
+            padding: 12px 0;
+            font-size: 13px;
+        }
+
+        @media (min-width: 640px) {
+            .info-grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .info-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px 14px;
+            padding: 10px 0;
+            font-size: 12.5px;
+        }
+
+        @media (min-width: 640px) {
+            .info-grid-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .info-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .role-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: var(--bg-indigo-soft);
+            color: var(--brand-secondary);
+            font-size: 10.5px;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .admin-reply-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            font-size: 12.5px;
+            color: var(--text-main);
+        }
+
+        .admin-reply-title {
+            font-weight: 700;
+            color: var(--info-text);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-actions-row {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .btn-mini-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-mini-outline:hover {
+            background: var(--bg-subtle);
+        }
+
+        .btn-mini-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: var(--brand-secondary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-mini-primary:hover {
+            background: var(--brand-dark);
+        }
+
+        /* =====================================================================
+           MODAL & TOAST & FOOTER
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-indigo);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .modal-icon-circle {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-icon-circle.success {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .modal-icon-circle.danger {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .ticket-copy-box {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-indigo-soft);
+            border: 1px solid var(--border-indigo);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-copy-ticket {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: var(--brand-primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-btn-row {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 520px) {
+            .modal-btn-row {
+                flex-direction: row;
+            }
+            .modal-btn-row > button {
+                flex: 1;
+            }
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 60;
+            max-width: calc(100vw - 36px);
+            background: var(--brand-dark);
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .site-footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-inner {
+                padding: 18px 24px;
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        code.inline-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: var(--brand-secondary);
+            font-size: 11.5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Inline SVG Icon Sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="ico-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>
+        </symbol>
+        <symbol id="ico-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+        </symbol>
+        <symbol id="ico-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </symbol>
+        <symbol id="ico-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+        </symbol>
+        <symbol id="ico-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </symbol>
+        <symbol id="ico-file-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+        </symbol>
+        <symbol id="ico-search-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/>
+        </symbol>
+        <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </symbol>
+        <symbol id="ico-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </symbol>
+        <symbol id="ico-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+        </symbol>
+        <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </symbol>
+        <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>
+        </symbol>
+        <symbol id="ico-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>
+        </symbol>
+        <symbol id="ico-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        </symbol>
+        <symbol id="ico-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </symbol>
+        <symbol id="ico-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+        </symbol>
+        <symbol id="ico-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+        </symbol>
+        <symbol id="ico-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+        </symbol>
+        <symbol id="ico-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </symbol>
+        <symbol id="ico-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+        </symbol>
+        <symbol id="ico-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
+        </symbol>
+        <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+        </symbol>
+        <symbol id="ico-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+        </symbol>
+        <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </symbol>
+        <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </symbol>
+        <symbol id="ico-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </symbol>
+        <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </symbol>
+        <symbol id="ico-frown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+        </symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="brand-box">
+                    <div class="brand-icon">
+                        <svg width="24" height="24"><use href="#ico-radio"></use></svg>
+                    </div>
+                    <div>
+                        <h1 class="brand-title">SINYAL KITA <span>CARE</span></h1>
+                        <p class="brand-subtitle">Pusat Bantuan &amp; Pelaporan Gangguan Pelanggan / Agen</p>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <div id="connection-badge" class="status-pill">
+                        <span id="connection-dot" class="status-dot connecting"></span>
+                        <span id="connection-text">Menghubungkan sinkronisasi...</span>
+                    </div>
+
+                    <!-- Chip Kode Voucher Aktif (Tampil HANYA setelah masuk dengan kode voucher) -->
+                    <div id="voucher-session-chip" class="voucher-chip hidden">
+                        <span id="voucher-avatar-initials" class="voucher-avatar">VC</span>
+                        <div class="voucher-meta">
+                            <span id="voucher-chip-code" class="voucher-code-label"></span>
+                            <span id="voucher-chip-sub" class="voucher-sub-label">Pelanggan</span>
+                        </div>
+                        <button type="button" onclick="logoutVoucherSession()" class="btn-logout-chip">
+                            <svg width="13" height="13"><use href="#ico-logout"></use></svg>
+                            <span>Ganti Voucher</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Dasbor (Tampil HANYA setelah masuk dengan kode voucher) -->
+            <nav id="customer-nav" class="tab-nav hidden" role="tablist">
+                <button type="button" id="tab-buat" onclick="switchTab('buat')" role="tab" aria-selected="true" class="tab-btn active">
+                    <svg width="16" height="16"><use href="#ico-file-plus"></use></svg>
+                    <span>Buat Laporan Baru</span>
+                </button>
+                <button type="button" id="tab-cek" onclick="switchTab('cek')" role="tab" aria-selected="false" class="tab-btn">
+                    <svg width="16" height="16"><use href="#ico-search-check"></use></svg>
+                    <span>Cek Status Tiket</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- GERBANG MASUK KODE VOUCHER (SEBELUM MASUK DASBOR)      -->
+    <!-- ====================================================== -->
+    <section id="voucher-login-gate" class="login-gate-wrapper fade-in">
+        <div class="login-card">
+            <div class="login-top-center">
+                <div class="login-badge-icon">
+                    <svg width="28" height="28"><use href="#ico-ticket"></use></svg>
+                </div>
+
+                <div class="login-kicker">
+                    <svg width="13" height="13"><use href="#ico-key"></use></svg>
+                    <span>Akses Pelanggan &amp; Agen</span>
+                </div>
+
+                <h2 class="login-title">Masuk Menggunakan Kode Voucher</h2>
+                <p class="login-desc">
+                    Masukkan kode voucher akses Anda untuk membuka dasbor pelaporan, menyimpan riwayat di HP ini, dan memantau status tiket secara otomatis.
+                </p>
+            </div>
+
+            <form id="voucher-login-form" onsubmit="handleVoucherLogin(event)" class="form-stack" style="margin-top:20px;">
+                <div>
+                    <label for="input-voucher-code" class="field-label">
+                        Kode Voucher <span class="req-star">*</span>
+                    </label>
+                    <div class="input-wrap">
+                        <span class="input-icon-left" style="color:#4338ca;">
+                            <svg width="16" height="16"><use href="#ico-ticket"></use></svg>
+                        </span>
+                        <input type="text" id="input-voucher-code" value="" required autocomplete="off"
+                            placeholder="Masukkan kode voucher" class="form-control uppercase-code">
+                    </div>
+                    <span class="field-hint">
+                        Gunakan huruf, angka, atau tanda hubung (minimal 4 karakter).
+                    </span>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label for="input-voucher-name" class="field-label">
+                            Nama Pelapor <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span>
+                        </label>
+                        <div class="input-wrap">
+                            <span class="input-icon-left">
+                                <svg width="16" height="16"><use href="#ico-user"></use></svg>
+                            </span>
+                            <input type="text" id="input-voucher-name" placeholder="Nama Anda" class="form-control">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="select-voucher-role" class="field-label">
+                            Peran Akses
+                        </label>
+                        <div class="input-wrap">
+                            <span class="input-icon-left">
+                                <svg width="16" height="16"><use href="#ico-badge"></use></svg>
+                            </span>
+                            <select id="select-voucher-role" class="form-control">
+                                <option value="Pelanggan" selected>Pelanggan</option>
+                                <option value="Agen">Agen / Mitra</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="voucher-login-error" class="alert-error hidden">
+                    <svg width="16" height="16" style="flex-shrink:0;"><use href="#ico-alert"></use></svg>
+                    <span id="voucher-login-error-text">Kode voucher tidak valid.</span>
+                </div>
+
+                <button type="submit" id="btn-voucher-submit" class="btn-primary">
+                    <svg width="17" height="17"><use href="#ico-login"></use></svg>
+                    <span>Masuk ke Dasbor</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- DASBOR PELANGGAN & AGEN (TAMPIL HANYA SETELAH MASUK)   -->
+    <!-- ====================================================== -->
+    <main id="customer-dashboard" class="main-container hidden fade-in">
+
+        <!-- TAB 1: BUAT LAPORAN BARU -->
+        <section id="view-buat" class="fade-in">
+            <div class="hero-banner">
+                <div class="hero-banner-icon">
+                    <svg width="22" height="22"><use href="#ico-headphones"></use></svg>
+                </div>
+                <div>
+                    <h2>Ada kendala jaringan atau layanan?</h2>
+                    <p>
+                        Kirim laporan gangguan atau keluhan Anda. Data otomatis tersinkronisasi ke panel admin dan dicatat di <strong>Riwayat Laporan di HP Ini</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="surface-card">
+                <form id="report-form" onsubmit="handleFormSubmit(event)" class="form-stack">
+                    <!-- Tipe Pelapor -->
+                    <div>
+                        <label class="field-label">
+                            Tipe Pelapor <span class="req-star">*</span>
+                        </label>
+                        <div class="reporter-toggle">
+                            <button type="button" id="btn-type-pelanggan" onclick="setReporterType('Pelanggan')" class="reporter-btn active">
+                                <svg width="16" height="16"><use href="#ico-user"></use></svg>
+                                <span>Pelanggan</span>
+                            </button>
+                            <button type="button" id="btn-type-agen" onclick="setReporterType('Agen')" class="reporter-btn">
+                                <svg width="16" height="16"><use href="#ico-store"></use></svg>
+                                <span>Agen / Mitra</span>
+                            </button>
+                        </div>
+                        <input type="hidden" id="reporter-type" value="Pelanggan">
+                    </div>
+
+                    <!-- Kode Agen (Muncul saat Agen / Mitra dipilih) -->
+                    <div id="agent-code-container" class="hidden fade-in">
+                        <label for="input-agent-code" class="field-label">
+                            Kode Agen <span class="req-star">*</span>
+                        </label>
+                        <div class="input-wrap">
+                            <span class="input-icon-left" style="color:#4338ca;">
+                                <svg width="16" height="16"><use href="#ico-badge"></use></svg>
+                            </span>
+                            <input type="text" id="input-agent-code" placeholder="Contoh: A1" class="form-control uppercase-code">
+                        </div>
+                    </div>
+
+                    <!-- Nama Lengkap & Wilayah -->
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="input-voucher-name" class="field-label">
+                                Nama Pelapor <span style="color:var(--text-muted);font-weight:500;">(Opsional)</span>
+                            </label>
+                            <div class="input-wrap">
+                                <span class="input-icon-left">
+                                    <svg width="16" height="16"><use href="#ico-user"></use></svg>
+                                </span>
+                                <input type="text" id="input-voucher-name" placeholder="Nama Anda" class="form-control">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="select-voucher-role" class="field-label">
+                                Peran Akses
+                            </label>
+                            <div class="input-wrap">
+                                <span class="input-icon-left">
+                                    <svg width="16" height="16"><use href="#ico-badge"></use></svg>
+                                </span>
+                                <select id="select-voucher-role" class="form-control">
+                                    <option value="Pelanggan" selected>Pelanggan</option>
+                                    <option value="Agen">Agen / Mitra</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="voucher-login-error" class="alert-error hidden">
+                        <svg width="16" height="16" style="flex-shrink:0;"><use href="#ico-alert"></use></svg>
+                        <span id="voucher-login-error-text">Kode voucher tidak valid.</span>
+                    </div>
+
+                    <button type="submit" id="btn-voucher-submit" class="btn-primary">
+                        <svg width="17" height="17"><use href="#ico-login"></use></svg>
+                        <span>Masuk ke Dasbor</span>
+                    </button>
+                </form>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- DASBOR PELANGGAN & AGEN (TAMPIL HANYA SETELAH MASUK)   -->
+                            <div class="input-wrap">
+                                <span class="input-icon-left">
+                                    <svg width="16" height="16"><use href="#ico-layers"></use></svg>
+                                </span>
+                                <select id="input-category" required class="form-control">
+                                    <option value="" disabled selected>Pilih kategori gangguan/keluhan...</option>
+                                    <option value="Gangguan Sinyal / Jaringan">Gangguan Sinyal / Jaringan</option>
+                                    <option value="Masalah Akun / Saldo">Masalah Akun / Saldo</option>
+                                    <option value="Kendala Transaksi / Agen">Kendala Transaksi / Agen</option>
+                                    <option value="Keluhan Layanan">Keluhan Layanan</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tingkat Urgensi -->
+                    <div>
+                        <label class="field-label">
+                            Tingkat Urgensi <span class="req-star">*</span>
+                        </label>
+                        <div class="urgency-grid">
+                    <!-- Deskripsi Keluhan (Modern & Interaktif) -->
+                    <div id="complaint-card" class="complaint-card">
+                        <div class="complaint-header">
+                            <div class="complaint-header-left">
+                                <div class="complaint-icon-box">
+                                    <svg width="18" height="18"><use href="#ico-message"></use></svg>
+                                </div>
+                                <div>
+                                    <label for="input-description" class="complaint-title">
+                                        Detail Keluhan / Kronologi Gangguan
+                                    </label>
+                                    <p class="complaint-tip">
+                                        Cantumkan waktu kejadian, lokasi/patokan, atau pesan error agar teknisi cepat menangani.
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="badge-required">Wajib diisi</span>
+                        </div>
+
+                        <div class="quick-tags-wrap">
+                            <span class="quick-tags-label">Tag Keluhan Cepat (ketuk untuk menambahkan):</span>
+                            <div class="quick-tags-row">
+                                <button type="button" class="quick-tag-btn" onclick="insertComplaintTag('Sinyal putus-putus')">+ Sinyal putus-putus</button>
+                                <button type="button" class="quick-tag-btn" onclick="insertComplaintTag('Internet lambat')">+ Internet lambat</button>
+                                <button type="button" class="quick-tag-btn" onclick="insertComplaintTag('Tidak bisa terhubung')">+ Tidak bisa terhubung</button>
+                                <button type="button" class="quick-tag-btn" onclick="insertComplaintTag('Voucher tidak bisa dipakai')">+ Voucher tidak bisa dipakai</button>
+                                <button type="button" class="quick-tag-btn" onclick="insertComplaintTag('Lampu modem merah')">+ Lampu modem merah</button>
+                                <button type="button" class="quick-tag-btn" onclick="insertComplaintTag('Sejak tadi malam')">+ Sejak tadi malam</button>
+                            </div>
+                        </div>
+
+                        <textarea id="input-description" class="complaint-textarea" maxlength="500" required
+                            oninput="handleComplaintInput()"
+                            placeholder="Contoh: Internet terputus sejak pukul 19.00, lampu indikator LOS pada modem berkedip merah. Lokasi dekat pertigaan Masjid."></textarea>
+
+                        <div class="complaint-footer-bar">
+                            <div class="complaint-meta-left">
+                                <span id="complaint-char-counter" class="char-counter">0 / 500 karakter</span>
+                                <span id="complaint-quality-pill" class="quality-pill short">Terlalu singkat</span>
+                            </div>
+                            <button type="button" id="btn-clear-complaint" onclick="clearComplaintText()" class="btn-clear-text hidden">
+                                <svg width="12" height="12"><use href="#ico-trash"></use></svg>
+                                <span>Hapus Teks</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="form-error" class="alert-error hidden">
+                        <svg width="16" height="16" style="flex-shrink:0;"><use href="#ico-alert"></use></svg>
+                        <span id="form-error-text">Terjadi kesalahan.</span>
+                    </div>
+
+                    <button type="submit" id="btn-submit" class="btn-primary">
+                        <svg width="16" height="16"><use href="#ico-send"></use></svg>
+                        <span id="btn-submit-text">Kirim Laporan</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 2: CEK STATUS TIKET -->
+        <section id="view-cek" class="hidden fade-in" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="surface-card">
+                <h2 style="font-size:18px;font-weight:800;color:var(--text-main);">Lacak Status Laporan Anda</h2>
+                <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                    Masukkan nomor tiket (contoh: <strong>SKC-2026-101</strong>) atau nama lengkap yang Anda gunakan saat melapor.
+                </p>
+
+                <form onsubmit="handleSearchSubmit(event)" class="search-form-row">
+                    <div class="input-wrap search-input-flex">
+                        <span class="input-icon-left">
+                            <svg width="16" height="16"><use href="#ico-search"></use></svg>
+                        </span>
+                        <input type="text" id="search-ticket-input" placeholder="Masukkan Nomor Tiket (SKC-2026-XXX) atau Nama..." class="form-control">
+                    </div>
+                    <button type="submit" class="btn-search-submit">
+                        <svg width="16" height="16"><use href="#ico-search-check"></use></svg>
+                        <span>Cek Status</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="search-results" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="empty-box">
+                    <div class="empty-icon-circle">
+                        <svg width="24" height="24"><use href="#ico-ticket"></use></svg>
+                    </div>
+                    <h3 style="font-size:14.5px;font-weight:700;color:var(--text-main);">Belum ada pencarian</h3>
+                    <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">
+                        Ketik nomor tiket atau nama lengkap, atau klik <strong>Cek Status</strong> pada daftar <strong>Riwayat Laporan di HP Ini</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL RIWAYAT LAPORAN DI HP INI -->
+        <section id="device-history-section" class="surface-card fade-in">
+            <div class="history-header">
+                <div class="history-title-row">
+                    <div class="history-icon-badge">
+                        <svg width="20" height="20"><use href="#ico-smartphone"></use></svg>
+                    </div>
+                    <div>
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                            <h2 style="font-size:16px;font-weight:800;color:var(--text-main);">Riwayat Laporan di HP Ini</h2>
+                            <span id="device-history-count" class="count-badge">0 Tiket</span>
+                        </div>
+                        <p id="device-history-subtitle" style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                            Tersimpan khusus di HP &amp; voucher ini agar mudah dicek kembali.
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-clear-device-history" onclick="openClearHistoryModal()" class="btn-danger-soft hidden">
+                    <svg width="14" height="14"><use href="#ico-trash"></use></svg>
+                    <span>Hapus Riwayat HP Ini</span>
+                </button>
+            </div>
+
+            <div id="device-history-list" class="history-list"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 <strong style="color:var(--brand-dark);">SINYAL KITA CARE</strong> &mdash; Layanan Pengaduan Pelanggan &amp; Agen.</p>
+            <p>Riwayat per HP &amp; sinkron ke <code class="inline-code">sinyal_kita_reports</code>.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Sukses Kirim Laporan -->
+    <div id="modal-success" class="modal-backdrop hidden">
+        <div class="modal-card fade-in">
+            <div class="modal-icon-circle success">
+                <svg width="26" height="26"><use href="#ico-check"></use></svg>
+            </div>
+            <h3 style="font-size:19px;font-weight:800;color:var(--text-main);">Laporan Berhasil Dikirim!</h3>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:6px;">
+                Laporan sudah masuk ke sistem admin dan tercatat di <strong>Riwayat Laporan di HP Ini</strong>.
+            </p>
+
+            <div class="ticket-copy-box">
+                <div style="text-align:left;">
+                    <span class="info-label">Nomor Tiket Anda</span>
+                    <span id="success-ticket-id" class="ticket-code" style="font-size:17px;">SKC-2026-000</span>
+                </div>
+                <button type="button" onclick="copyTicketId(document.getElementById('success-ticket-id').textContent, 'copy-btn-text')" class="btn-copy-ticket">
+                    <svg width="14" height="14"><use href="#ico-copy"></use></svg>
+                    <span id="copy-btn-text">Salin</span>
+                </button>
+            </div>
+
+            <div class="modal-btn-row">
+                <button type="button" onclick="closeSuccessModal(false)" class="btn-secondary">
+                    Buat Laporan Lain
+                </button>
+                <button type="button" onclick="closeSuccessModal(true)" class="btn-primary" style="box-shadow:none;">
+                    Cek Status Tiket
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus Riwayat HP Ini -->
+    <div id="modal-clear-history" class="modal-backdrop hidden">
+        <div class="modal-card fade-in">
+            <div class="modal-icon-circle danger">
+                <svg width="26" height="26"><use href="#ico-warning"></use></svg>
+            </div>
+            <h3 style="font-size:18px;font-weight:800;color:var(--text-main);">Hapus Riwayat di HP Ini?</h3>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:6px;">
+                Riwayat yang tersimpan di perangkat ini akan dihapus. Laporan yang sudah terkirim ke admin tetap tersimpan di sistem pusat.
+            </p>
+            <div class="modal-btn-row">
+                <button type="button" onclick="closeClearHistoryModal()" class="btn-secondary">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmClearDeviceHistory()" class="btn-danger-soft" style="flex:1;padding:11px 14px;font-size:13px;background:#dc2626;color:#ffffff;border-color:#dc2626;">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-banner hidden">
+        <svg width="16" height="16" style="color:#38bdf8;flex-shrink:0;"><use href="#ico-check"></use></svg>
+        <span id="toast-message">Berhasil</span>
+    </div>
+
+    <!-- Firebase SDK & Sinkronisasi Otomatis -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =====================================================================
+        // KONFIGURASI KOLEKSI BERSAMA, VOUCHER, RIWAYAT & SINKRONISASI
+        // =====================================================================
+        const SHARED_COLLECTION_NAME = 'sinyal_kita_reports';
+        const LOCAL_REPORTS_KEY = 'sinyal_kita_reports_v1';
+        const DEVICE_HISTORY_KEY = 'sinyal_kita_device_history_v1';
+        const DEVICE_ID_KEY = 'sinyal_kita_device_id_v1';
+        const VOUCHER_SESSION_KEY = 'sinyal_kita_voucher_session_v1';
+        const BROADCAST_CHANNEL_NAME = 'sinyal_kita_care_sync_channel';
+
+        // Validasi format kode voucher individual pelanggan/agen (minimal 4 karakter alfanumerik, '-' atau '_')
+        const VOUCHER_PATTERN = /^[A-Z0-9][A-Z0-9_-]{3,29}$/;
+
+        const memoryStore = new Map();
+        let broadcastChannel = null;
+
+        function safeReadStorage(key) {
+            try {
+                if (window.localStorage && typeof window.localStorage.getItem === 'function') {
+                    const val = window.localStorage.getItem(key);
+                    if (val !== null) return val;
+                }
+            } catch {
+                // Gunakan fallback memori
+            }
+            return memoryStore.has(key) ? memoryStore.get(key) : null;
+        }
+
+        function safeWriteStorage(key, value) {
+            const strVal = String(value);
+            memoryStore.set(key, strVal);
+            try {
+                if (window.localStorage && typeof window.localStorage.setItem === 'function') {
+                    window.localStorage.setItem(key, strVal);
+                }
+            } catch {
+                // Tetap tersimpan pada memoryStore
+            }
+        }
+
+        function safeRemoveStorage(key) {
+            memoryStore.delete(key);
+            try {
+                if (window.localStorage && typeof window.localStorage.removeItem === 'function') {
+                    window.localStorage.removeItem(key);
+                }
+            } catch {
+                // Abaikan jika gagal menghapus pada storage
+            }
+        }
+
+        function getOrCreateDeviceId() {
+            const existing = safeReadStorage(DEVICE_ID_KEY);
+            if (existing && String(existing).trim()) {
+                return String(existing).trim();
+            }
+            const generated = `DEV-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+            safeWriteStorage(DEVICE_ID_KEY, generated);
+            return generated;
+        }
+
+        const currentDeviceId = getOrCreateDeviceId();
+
+        const appId = typeof __app_id !== 'undefined' && __app_id ? String(__app_id) : 'default-app-id';
+        const rawFirebaseConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+
+        let firebaseConfig = null;
+        try {
+            if (typeof rawFirebaseConfig === 'string' && rawFirebaseConfig.trim()) {
+                firebaseConfig = JSON.parse(rawFirebaseConfig);
+            } else if (rawFirebaseConfig && typeof rawFirebaseConfig === 'object') {
+                firebaseConfig = rawFirebaseConfig;
+            }
+        } catch {
+            firebaseConfig = null;
+        }
+
+        const hasFirebaseConfig = Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let activeVoucherSession = null;
+        let unsubscribeSharedReports = null;
+        let reportsCache = loadLocalReports();
+        let lastSubmittedTicket = '';
+
+        function normalizeVoucherCode(raw) {
+            return String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+        }
+
+        function isValidVoucherCode(code) {
+            if (!code) return false;
+            return VOUCHER_PATTERN.test(code);
+        }
+
+        function getVoucherInitials(code) {
+            const cleaned = String(code || 'VC').replace(/[^A-Z0-9]/gi, '').toUpperCase();
+            return cleaned.slice(0, 2) || 'VC';
+        }
+
+        function saveVoucherSession(session) {
+            safeWriteStorage(VOUCHER_SESSION_KEY, JSON.stringify(session));
+        }
+
+        function loadVoucherSession() {
+            try {
+                const raw = safeReadStorage(VOUCHER_SESSION_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.voucherCode && isValidVoucherCode(normalizeVoucherCode(parsed.voucherCode))) {
+                    return {
+                        voucherCode: normalizeVoucherCode(parsed.voucherCode),
+                        reporterName: parsed.reporterName || '',
+                        role: parsed.role === 'Agen' ? 'Agen' : 'Pelanggan',
+                        loggedInAt: parsed.loggedInAt || new Date().toISOString()
+                    };
+                }
+                return null;
+            } catch {
+                return null;
+            }
+        }
+
+        function clearVoucherSession() {
+            safeRemoveStorage(VOUCHER_SESSION_KEY);
+        }
+
+        function setVoucherError(msg) {
+            const box = document.getElementById('voucher-login-error');
+            const txt = document.getElementById('voucher-login-error-text');
+            if (!box || !txt) return;
+            if (!msg) {
+                box.classList.add('hidden');
+                return;
+            }
+            txt.textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function renderVoucherHeader(session) {
+            const chip = document.getElementById('voucher-session-chip');
+            const initials = document.getElementById('voucher-avatar-initials');
+            const codeEl = document.getElementById('voucher-chip-code');
+            const subEl = document.getElementById('voucher-chip-sub');
+
+            if (!session) {
+                if (chip) chip.classList.add('hidden');
+                return;
+            }
+
+            if (initials) initials.textContent = getVoucherInitials(session.voucherCode);
+            if (codeEl) codeEl.textContent = session.voucherCode;
+            if (subEl) {
+                subEl.textContent = session.reporterName
+                    ? `${session.role} • ${session.reporterName}`
+                    : session.role;
+            }
+            if (chip) chip.classList.remove('hidden');
+        }
+
+        function updateVoucherViewState() {
+            const gate = document.getElementById('voucher-login-gate');
+            const dashboard = document.getElementById('customer-dashboard');
+            const nav = document.getElementById('customer-nav');
+
+            if (activeVoucherSession) {
+                setVoucherError('');
+                if (gate) gate.classList.add('hidden');
+                if (dashboard) dashboard.classList.remove('hidden');
+                if (nav) nav.classList.remove('hidden');
+                renderVoucherHeader(activeVoucherSession);
+
+                const nameInput = document.getElementById('input-name');
+                if (nameInput && !nameInput.value.trim() && activeVoucherSession.reporterName) {
+                    nameInput.value = activeVoucherSession.reporterName;
+                }
+
+                window.setReporterType(activeVoucherSession.role === 'Agen' ? 'Agen' : 'Pelanggan');
+
+                const subtitleEl = document.getElementById('device-history-subtitle');
+                if (subtitleEl) {
+                    subtitleEl.textContent = `Tersimpan di HP ini (${currentDeviceId}) & voucher ${activeVoucherSession.voucherCode}.`;
+                }
+
+                syncDeviceHistoryWithShared(reportsCache);
+                refreshSearchIfActive();
+            } else {
+                if (gate) gate.classList.remove('hidden');
+                if (dashboard) dashboard.classList.add('hidden');
+                if (nav) nav.classList.add('hidden');
+                renderVoucherHeader(null);
+            }
+        }
+
+        window.handleVoucherLogin = function(e) {
+            e.preventDefault();
+            setVoucherError('');
+
+            const input = document.getElementById('input-voucher-code');
+            const nameInput = document.getElementById('input-voucher-name');
+            const roleSelect = document.getElementById('select-voucher-role');
+
+            const code = normalizeVoucherCode(input ? input.value : '');
+            const reporterName = nameInput ? nameInput.value.trim() : '';
+            const role = roleSelect && roleSelect.value === 'Agen' ? 'Agen' : 'Pelanggan';
+
+            if (!isValidVoucherCode(code)) {
+                setVoucherError('Kode voucher minimal 4 karakter dan hanya boleh berisi huruf, angka, tanda hubung (-), atau garis bawah (_).');
+                return;
+            }
+
+            activeVoucherSession = {
+                voucherCode: code,
+                reporterName,
+                role,
+                loggedInAt: new Date().toISOString()
+            };
+            saveVoucherSession(activeVoucherSession);
+            updateVoucherViewState();
+            showToast(`Masuk dengan kode voucher ${code}`);
+        };
+
+        window.logoutVoucherSession = function() {
+            activeVoucherSession = null;
+            clearVoucherSession();
+            updateVoucherViewState();
+            showToast('Sesi voucher diakhiri');
+        };
+
+        function loadLocalReports() {
+            try {
+                const raw = safeReadStorage(LOCAL_REPORTS_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveLocalReports(list) {
+            try {
+                safeWriteStorage(LOCAL_REPORTS_KEY, JSON.stringify(list));
+            } catch {
+                // Abaikan jika penyimpanan gagal
+            }
+        }
+
+        function loadDeviceHistory() {
+            try {
+                const raw = safeReadStorage(DEVICE_HISTORY_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveDeviceHistory(list) {
+            try {
+                safeWriteStorage(DEVICE_HISTORY_KEY, JSON.stringify(list));
+            } catch {
+                // Abaikan jika penyimpanan gagal
+            }
+        }
+
+        function isEntryInCurrentDevice(entry) {
+            if (!entry || typeof entry !== 'object') return false;
+            const entryDevice = entry.deviceId || '';
+            if (entryDevice) {
+                return entryDevice === currentDeviceId;
+            }
+            return true;
+        }
+
+        function getScopedDeviceHistory() {
+            if (!activeVoucherSession) return [];
+            const allHistory = loadDeviceHistory();
+            return allHistory
+                .filter(isEntryInCurrentDevice)
+                .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        }
+
+        function mergeReports(primaryList, secondaryList) {
+            const map = new Map();
+
+            const normalizeAndPut = (item) => {
+                if (!item || typeof item !== 'object') return;
+                const key = item.ticketId || item.id || item.docId;
+                if (!key) return;
+                const existing = map.get(key) || {};
+                map.set(key, {
+                    ...existing,
+                    ...item,
+                    ticketId: item.ticketId || existing.ticketId || key,
+                    status: item.status || existing.status || 'Menunggu',
+                    adminNote: item.adminNote !== undefined ? item.adminNote : (existing.adminNote || '')
+                });
+            };
+
+            secondaryList.forEach(normalizeAndPut);
+            primaryList.forEach(normalizeAndPut);
+
+            return Array.from(map.values()).sort(
+                (a, b) => new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0)
+            );
+        }
+
+        function syncDeviceHistoryWithShared(sharedList) {
+            const history = loadDeviceHistory();
+            if (history.length === 0) {
+                renderDeviceHistory([]);
+                return;
+            }
+
+            const sharedMap = new Map();
+            (Array.isArray(sharedList) ? sharedList : []).forEach(item => {
+                const key = item.ticketId || item.id;
+                if (key) sharedMap.set(key, item);
+            });
+
+            let changed = false;
+            const updatedAllHistory = history.map(entry => {
+                const key = entry.ticketId || entry.id;
+                const sharedMatch = key ? sharedMap.get(key) : null;
+                if (!sharedMatch) return entry;
+
+                const nextStatus = sharedMatch.status || entry.status || 'Menunggu';
+                const nextAdminNote = sharedMatch.adminNote !== undefined ? sharedMatch.adminNote : (entry.adminNote || '');
+                const nextUpdatedAt = sharedMatch.updatedAt || entry.updatedAt || '';
+
+                if (
+                    nextStatus !== entry.status ||
+                    nextAdminNote !== (entry.adminNote || '') ||
+                    nextUpdatedAt !== (entry.updatedAt || '')
+                ) {
+                    changed = true;
+                }
+
+                return {
+                    ...entry,
+                    ...sharedMatch,
+                    deviceId: entry.deviceId || currentDeviceId,
+                    voucherCode: entry.voucherCode || sharedMatch.voucherCode || (activeVoucherSession ? activeVoucherSession.voucherCode : ''),
+                    status: nextStatus,
+                    adminNote: nextAdminNote,
+                    updatedAt: nextUpdatedAt
+                };
+            });
+
+            if (changed) {
+                saveDeviceHistory(updatedAllHistory);
+            }
+            renderDeviceHistory(getScopedDeviceHistory());
+        }
+
+        function recordReportToDeviceHistory(reportItem) {
+            const currentHistory = loadDeviceHistory();
+            const entry = {
+                ...reportItem,
+                deviceId: currentDeviceId,
+                voucherCode: activeVoucherSession ? activeVoucherSession.voucherCode : (reportItem.voucherCode || '')
+            };
+            const mergedHistory = mergeReports([entry], currentHistory);
+            saveDeviceHistory(mergedHistory);
+            renderDeviceHistory(getScopedDeviceHistory());
+        }
+
+        function broadcastReportsUpdate(list, actionType = 'reports_updated') {
+            try {
+                if (broadcastChannel && typeof broadcastChannel.postMessage === 'function') {
+                    broadcastChannel.postMessage({
+                        type: actionType,
+                        collection: SHARED_COLLECTION_NAME,
+                        deviceId: currentDeviceId,
+                        reports: list,
+                        timestamp: Date.now()
+                    });
+                }
+            } catch {
+                // Abaikan jika BroadcastChannel tidak tersedia
+            }
+        }
+
+        function updateConnectionStatus(mode, labelText) {
+            const dot = document.getElementById('connection-dot');
+            const text = document.getElementById('connection-text');
+            if (!dot || !text) return;
+
+            dot.className = `status-dot ${mode}`;
+            text.textContent = labelText;
+        }
+
+        function refreshSearchIfActive() {
+            const searchInput = document.getElementById('search-ticket-input');
+            if (!searchInput) return;
+            const currentQuery = searchInput.value.trim();
+            if (currentQuery) {
+                renderSearchResults(currentQuery);
+            }
+        }
+
+        function setupCrossTabSync() {
+            try {
+                if ('BroadcastChannel' in window) {
+                    broadcastChannel = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
+                    broadcastChannel.onmessage = (event) => {
+                        const payload = event.data;
+                        if (!payload || typeof payload !== 'object') return;
+                        if (Array.isArray(payload.reports)) {
+                            reportsCache = mergeReports(payload.reports, loadLocalReports());
+                            saveLocalReports(reportsCache);
+                            syncDeviceHistoryWithShared(reportsCache);
+                            refreshSearchIfActive();
+                        }
+                    };
+                }
+            } catch {
+                // Abaikan jika BroadcastChannel diblokir
+            }
+
+            window.addEventListener('storage', (event) => {
+                if (event.key === LOCAL_REPORTS_KEY) {
+                    reportsCache = mergeReports(loadLocalReports(), reportsCache);
+                    syncDeviceHistoryWithShared(reportsCache);
+                    refreshSearchIfActive();
+                } else if (event.key === DEVICE_HISTORY_KEY) {
+                    syncDeviceHistoryWithShared(reportsCache);
+                }
+            });
+        }
+
+        function startSharedReportsListener() {
+            if (!db || typeof unsubscribeSharedReports === 'function') return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', SHARED_COLLECTION_NAME);
+            unsubscribeSharedReports = onSnapshot(
+                colRef,
+                (snapshot) => {
+                    const cloudDocs = snapshot.docs.map(docSnap => {
+                        const data = docSnap.data() || {};
+                        return {
+                            docId: docSnap.id,
+                            ...data,
+                            ticketId: data.ticketId || data.id || docSnap.id,
+                            createdAt: data.createdAt || data.date || new Date().toISOString()
+                        };
+                    });
+
+                    const localDocs = loadLocalReports();
+                    reportsCache = mergeReports(cloudDocs, localDocs);
+                    saveLocalReports(reportsCache);
+                    syncDeviceHistoryWithShared(reportsCache);
+                    refreshSearchIfActive();
+                },
+                (err) => {
+                    console.error('Listener Firestore bermasalah, tetap gunakan sinkronisasi lokal:', err);
+                    updateConnectionStatus('local', 'Sinkronisasi Lokal & Lintas Tab Aktif');
+                    syncDeviceHistoryWithShared(reportsCache);
+                    refreshSearchIfActive();
+                }
+            );
+        }
+
+        async function initSyncSystem() {
+            setupCrossTabSync();
+            reportsCache = loadLocalReports();
+
+            const savedSession = loadVoucherSession();
+            if (savedSession) {
+                activeVoucherSession = savedSession;
+            }
+            updateVoucherViewState();
+
+            if (!hasFirebaseConfig) {
+                updateConnectionStatus('local', 'Sinkronisasi Lokal & Lintas Tab Aktif');
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                updateConnectionStatus('cloud', 'Terhubung Real-time (Firestore)');
+                startSharedReportsListener();
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+            } catch (err) {
+                console.error('Gagal menginisialisasi Firebase, memakai penyimpanan lokal:', err);
+                updateConnectionStatus('local', 'Sinkronisasi Lokal & Lintas Tab Aktif');
+            }
+        }
+
+        function generateTicketId() {
+            const year = new Date().getFullYear();
+            const combined = mergeReports(reportsCache, loadLocalReports());
+            const existingNums = combined.map(r => {
+                const rawTicket = r.ticketId || r.id || '';
+                const parts = String(rawTicket).split('-');
+                return parseInt(parts[2], 10) || 100;
+            });
+            const nextNum = existingNums.length > 0 ? Math.max(...existingNums) + 1 : 101;
+            return `SKC-${year}-${String(nextNum).padStart(3, '0')}`;
+        }
+
+        window.switchTab = function(tab) {
+            if (!activeVoucherSession) {
+                updateVoucherViewState();
+                return;
+            }
+
+            const viewBuat = document.getElementById('view-buat');
+            const viewCek = document.getElementById('view-cek');
+            const tabBuat = document.getElementById('tab-buat');
+            const tabCek = document.getElementById('tab-cek');
+
+            if (tab === 'buat') {
+                viewBuat.classList.remove('hidden');
+                viewCek.classList.add('hidden');
+
+                tabBuat.classList.add('active');
+                tabBuat.setAttribute('aria-selected', 'true');
+
+                tabCek.classList.remove('active');
+                tabCek.setAttribute('aria-selected', 'false');
+            } else {
+                viewBuat.classList.add('hidden');
+                viewCek.classList.remove('hidden');
+
+                tabCek.classList.add('active');
+                tabCek.setAttribute('aria-selected', 'true');
+
+                tabBuat.classList.remove('active');
+                tabBuat.setAttribute('aria-selected', 'false');
+
+                reportsCache = mergeReports(loadLocalReports(), reportsCache);
+                syncDeviceHistoryWithShared(reportsCache);
+                refreshSearchIfActive();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.setReporterType = function(type) {
+            document.getElementById('reporter-type').value = type;
+            const btnPelanggan = document.getElementById('btn-type-pelanggan');
+            const btnAgen = document.getElementById('btn-type-agen');
+            const agentContainer = document.getElementById('agent-code-container');
+            const agentInput = document.getElementById('input-agent-code');
+
+            if (type === 'Pelanggan') {
+                btnPelanggan.classList.add('active');
+                btnAgen.classList.remove('active');
+
+                agentContainer.classList.add('hidden');
+                agentInput.removeAttribute('required');
+                agentInput.value = '';
+            } else {
+                btnAgen.classList.add('active');
+                btnPelanggan.classList.remove('active');
+
+                agentContainer.classList.remove('hidden');
+                agentInput.setAttribute('required', 'required');
+            }
+        };
+
+        // =====================================================================
+        // INTERAKSI KOLOM DETAIL KELUHAN (TAG CEPAT, AUTO-RESIZE & INDIKATOR)
+        // =====================================================================
+        window.handleComplaintInput = function() {
+            const textarea = document.getElementById('input-description');
+            const counter = document.getElementById('complaint-char-counter');
+            const pill = document.getElementById('complaint-quality-pill');
+            const clearBtn = document.getElementById('btn-clear-complaint');
+            const card = document.getElementById('complaint-card');
+
+            if (!textarea) return;
+
+            // Auto-resize agar nyaman dipakai di layar HP
+            textarea.style.height = 'auto';
+            const nextHeight = Math.min(Math.max(textarea.scrollHeight, 120), 280);
+            textarea.style.height = `${nextHeight}px`;
+
+            const len = textarea.value.trim().length;
+            const rawLen = textarea.value.length;
+
+            if (counter) {
+                counter.textContent = `${rawLen} / 500 karakter`;
+            }
+
+            if (clearBtn) {
+                if (rawLen > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+            }
+
+            if (pill) {
+                if (len < 15) {
+                    pill.className = 'quality-pill short';
+                    pill.textContent = 'Terlalu singkat';
+                } else if (len < 45) {
+                    pill.className = 'quality-pill medium';
+                    pill.textContent = 'Cukup jelas';
+                } else {
+                    pill.className = 'quality-pill good';
+                    pill.textContent = 'Sangat jelas & lengkap';
+                }
+            }
+
+            if (card && len >= 15) {
+                card.classList.remove('invalid');
+            }
+        };
+
+        window.insertComplaintTag = function(phrase) {
+            const textarea = document.getElementById('input-description');
+            if (!textarea || !phrase) return;
+
+            const current = textarea.value.trim();
+            if (current.toLowerCase().includes(phrase.toLowerCase())) {
+                textarea.focus();
+                return;
+            }
+
+            const separator = current.length === 0 ? '' : (current.endsWith('.') || current.endsWith(',') ? ' ' : ', ');
+            const candidate = `${current}${separator}${phrase}`;
+            textarea.value = candidate.slice(0, 500);
+            textarea.focus();
+            window.handleComplaintInput();
+        };
+
+        window.clearComplaintText = function() {
+            const textarea = document.getElementById('input-description');
+            if (!textarea) return;
+            textarea.value = '';
+            textarea.focus();
+            window.handleComplaintInput();
+        };
+
+        window.handleFormSubmit = async function(e) {
+            e.preventDefault();
+            if (!activeVoucherSession) {
+                updateVoucherViewState();
+                return;
+            }
+
+            const errorBox = document.getElementById('form-error');
+            const errorText = document.getElementById('form-error-text');
+            const btnSubmit = document.getElementById('btn-submit');
+            const btnSubmitText = document.getElementById('btn-submit-text');
+
+            errorBox.classList.add('hidden');
+
+            const reporterType = document.getElementById('reporter-type').value;
+            const agentCode = reporterType === 'Agen'
+                ? document.getElementById('input-agent-code').value.trim().toUpperCase()
+                : '';
+
+            if (reporterType === 'Agen' && !agentCode) {
+                errorText.textContent = 'Silakan isi Kode Agen terlebih dahulu (contoh: A1).';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const fullName = document.getElementById('input-name').value.trim();
+            const wilayah = document.getElementById('input-wilayah').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const category = document.getElementById('input-category').value;
+            const urgencyEl = document.querySelector('input[name="urgency"]:checked');
+            const urgency = urgencyEl ? urgencyEl.value : 'Sedang';
+            const description = document.getElementById('input-description').value.trim();
+
+            if (description.length < 10) {
+                errorText.textContent = 'Mohon jelaskan detail keluhan minimal 10 karakter (atau tekan tag keluhan cepat di atas) agar tim kami mudah menanganinya.';
+                errorBox.classList.remove('hidden');
+                const card = document.getElementById('complaint-card');
+                if (card) card.classList.add('invalid');
+                const descEl = document.getElementById('input-description');
+                if (descEl) descEl.focus();
+                return;
+            }
+
+            const ticketId = generateTicketId();
+            const nowIso = new Date().toISOString();
+
+            const reportData = {
+                ticketId,
+                reporterType,
+                agentCode,
+                name: fullName,
+                wilayah,
+                phone,
+                category,
+                urgency,
+                description,
+                status: 'Menunggu',
+                adminNote: '',
+                createdAt: nowIso,
+                deviceId: currentDeviceId,
+                voucherCode: activeVoucherSession.voucherCode,
+                userId: currentUser ? currentUser.uid : `voucher-${activeVoucherSession.voucherCode}`
+            };
+
+            try {
+                btnSubmit.disabled = true;
+                btnSubmitText.textContent = 'Mengirim laporan...';
+
+                let docId = `report-${Date.now()}`;
+                if (db && currentUser) {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', SHARED_COLLECTION_NAME);
+                    const docRef = await addDoc(colRef, reportData);
+                    docId = docRef.id;
+                }
+
+                const savedReport = { docId, ...reportData };
+                const currentLocal = loadLocalReports();
+                const updatedList = mergeReports([savedReport], currentLocal);
+
+                saveLocalReports(updatedList);
+                reportsCache = updatedList;
+                recordReportToDeviceHistory(savedReport);
+                broadcastReportsUpdate(updatedList, 'new_report');
+                refreshSearchIfActive();
+
+                lastSubmittedTicket = ticketId;
+                document.getElementById('report-form').reset();
+                window.handleComplaintInput();
+                window.setReporterType(activeVoucherSession.role === 'Agen' ? 'Agen' : 'Pelanggan');
+                if (activeVoucherSession.reporterName) {
+                    document.getElementById('input-name').value = activeVoucherSession.reporterName;
+                }
+
+                document.getElementById('success-ticket-id').textContent = ticketId;
+                document.getElementById('copy-btn-text').textContent = 'Salin';
+                document.getElementById('modal-success').classList.remove('hidden');
+            } catch (err) {
+                console.error('Gagal mengirim ke cloud, simpan ke penyimpanan lokal bersama:', err);
+                const localItem = { docId: `local-${Date.now()}`, ...reportData };
+                const updatedList = mergeReports([localItem], loadLocalReports());
+
+                saveLocalReports(updatedList);
+                reportsCache = updatedList;
+                recordReportToDeviceHistory(localItem);
+                broadcastReportsUpdate(updatedList, 'new_report');
+                refreshSearchIfActive();
+
+                lastSubmittedTicket = ticketId;
+                document.getElementById('report-form').reset();
+                window.handleComplaintInput();
+                window.setReporterType(activeVoucherSession.role === 'Agen' ? 'Agen' : 'Pelanggan');
+                if (activeVoucherSession.reporterName) {
+                    document.getElementById('input-name').value = activeVoucherSession.reporterName;
+                }
+
+                document.getElementById('success-ticket-id').textContent = ticketId;
+                document.getElementById('copy-btn-text').textContent = 'Salin';
+                document.getElementById('modal-success').classList.remove('hidden');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmitText.textContent = 'Kirim Laporan';
+            }
+        };
+
+        window.closeSuccessModal = function(goToCheck) {
+            document.getElementById('modal-success').classList.add('hidden');
+            if (goToCheck) {
+                window.switchTab('cek');
+                if (lastSubmittedTicket) {
+                    window.checkTicketFromHistory(lastSubmittedTicket);
+                }
+            }
+        };
+
+        window.copyTicketId = function(ticketValue, labelId) {
+            const ticketText = ticketValue || document.getElementById('success-ticket-id').textContent;
+            const temp = document.createElement('input');
+            temp.value = ticketText;
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, temp.value.length);
+            try {
+                document.execCommand('copy');
+            } catch {
+                // Abaikan jika execCommand dibatasi
+            }
+            document.body.removeChild(temp);
+
+            if (labelId) {
+                const lbl = document.getElementById(labelId);
+                if (lbl) lbl.textContent = 'Disalin!';
+            }
+            showToast(`Nomor tiket ${ticketText} berhasil disalin`);
+        };
+
+        window.checkTicketFromHistory = function(ticketCode) {
+            if (!ticketCode) return;
+            reportsCache = mergeReports(loadLocalReports(), reportsCache);
+            syncDeviceHistoryWithShared(reportsCache);
+
+            window.switchTab('cek');
+            const input = document.getElementById('search-ticket-input');
+            if (input) {
+                input.value = ticketCode;
+            }
+            renderSearchResults(ticketCode);
+
+            const targetEl = document.getElementById('view-cek');
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        window.openClearHistoryModal = function() {
+            const modal = document.getElementById('modal-clear-history');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeClearHistoryModal = function() {
+            const modal = document.getElementById('modal-clear-history');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.confirmClearDeviceHistory = function() {
+            const remaining = loadDeviceHistory().filter(entry => !isEntryInCurrentDevice(entry));
+            if (remaining.length > 0) {
+                saveDeviceHistory(remaining);
+            } else {
+                safeRemoveStorage(DEVICE_HISTORY_KEY);
+            }
+            renderDeviceHistory([]);
+            window.closeClearHistoryModal();
+            showToast('Riwayat laporan di HP ini telah dihapus');
+        };
+
+        function renderDeviceHistory(list) {
+            const items = Array.isArray(list) ? list : getScopedDeviceHistory();
+            const listContainer = document.getElementById('device-history-list');
+            const countBadge = document.getElementById('device-history-count');
+            const clearBtn = document.getElementById('btn-clear-device-history');
+
+            if (countBadge) {
+                countBadge.textContent = `${items.length} Tiket`;
+            }
+
+            if (clearBtn) {
+                if (items.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+            }
+
+            if (!listContainer) return;
+
+            if (items.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-box" style="padding:24px 16px;">
+                        <div class="empty-icon-circle">
+                            <svg width="22" height="22"><use href="#ico-history"></use></svg>
+                        </div>
+                        <p style="font-size:13.5px;font-weight:700;color:var(--text-main);">Belum ada riwayat laporan di HP ini</p>
+                        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+                            Setiap laporan yang dikirim dari HP ini akan tersimpan di sini agar mudah dicek kembali.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = items.map((r, idx) => {
+                const ticketCode = r.ticketId || r.id || '-';
+                const statusBadge = getStatusBadge(r.status || 'Menunggu');
+                const typeLabel = r.reporterType === 'Agen' && r.agentCode
+                    ? `Agen / Mitra (${escapeHtml(r.agentCode)})`
+                    : escapeHtml(r.reporterType || 'Pelanggan');
+                const notePreview = r.adminNote
+                    ? `
+                        <div class="admin-reply-box">
+                            <span class="admin-reply-title">Balasan Admin:</span>
+                            <span style="white-space:pre-line;">${escapeHtml(r.adminNote)}</span>
+                        </div>
+                    `
+                    : '';
+
+                return `
+                    <article class="report-item-card">
+                        <div class="card-top-row">
+                            <div>
+                                <span class="ticket-code">${escapeHtml(ticketCode)}</span>
+                                <span class="meta-date" style="display:block;margin-top:2px;">${formatDate(r.createdAt || r.date)}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="info-grid-3">
+                            <div>
+                                <span class="info-label">Pelapor</span>
+                                <span class="info-value">${escapeHtml(r.name || '-')}</span>
+                                <span style="display:block;font-size:11px;color:var(--brand-secondary);font-weight:600;">${typeLabel}</span>
+                            </div>
+                            <div>
+                                <span class="info-label">Wilayah</span>
+                                <span class="info-value">${escapeHtml(r.wilayah || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="info-label">Kategori</span>
+                                <span class="info-value">${escapeHtml(r.category || '-')}</span>
+                            </div>
+                        </div>
+
+                        ${notePreview}
+
+                        <div class="card-actions-row">
+                            <button type="button" onclick="copyTicketId('${escapeHtml(ticketCode)}', 'hist-copy-${idx}')" class="btn-mini-outline">
+                                <svg width="13" height="13"><use href="#ico-copy"></use></svg>
+                                <span id="hist-copy-${idx}">Salin Tiket</span>
+                            </button>
+                            <button type="button" onclick="checkTicketFromHistory('${escapeHtml(ticketCode)}')" class="btn-mini-primary">
+                                <svg width="13" height="13"><use href="#ico-search-check"></use></svg>
+                                <span>Cek Status</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        window.handleSearchSubmit = function(e) {
+            e.preventDefault();
+            const q = document.getElementById('search-ticket-input').value.trim();
+            reportsCache = mergeReports(loadLocalReports(), reportsCache);
+            syncDeviceHistoryWithShared(reportsCache);
+            renderSearchResults(q);
+        };
+
+        function renderSearchResults(query) {
+            const container = document.getElementById('search-results');
+            const cleanQuery = query.trim().toLowerCase();
+
+            if (!cleanQuery) {
+                container.innerHTML = `
+                    <div class="empty-box">
+                        <div class="empty-icon-circle">
+                            <svg width="24" height="24"><use href="#ico-ticket"></use></svg>
+                        </div>
+                        <h3 style="font-size:14.5px;font-weight:700;color:var(--text-main);">Masukkan kata kunci pencarian</h3>
+                        <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">
+                            Ketik nomor tiket (contoh: SKC-2026-101) atau nama lengkap Anda.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const combinedSource = mergeReports(reportsCache, loadDeviceHistory());
+            const matches = combinedSource.filter(r => {
+                const tid = (r.ticketId || r.id || '').toLowerCase();
+                const nm = (r.name || '').toLowerCase();
+                return tid.includes(cleanQuery) || nm.includes(cleanQuery);
+            });
+
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-box">
+                        <div class="empty-icon-circle" style="background:#f1f5f9;color:#64748b;">
+                            <svg width="24" height="24"><use href="#ico-frown"></use></svg>
+                        </div>
+                        <h3 style="font-size:14.5px;font-weight:700;color:var(--text-main);">Tiket tidak ditemukan</h3>
+                        <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">
+                            Pastikan nomor tiket atau nama yang Anda masukkan sudah sesuai.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = matches.map(r => {
+                const ticketCode = r.ticketId || r.id || '-';
+                const statusBadge = getStatusBadge(r.status || 'Menunggu');
+                const urgencyBadge = getUrgencyBadge(r.urgency || r.priority || 'Sedang');
+                const typeText = r.reporterType === 'Agen' && r.agentCode
+                    ? `Agen / Mitra • ${escapeHtml(r.agentCode)}`
+                    : escapeHtml(r.reporterType || 'Pelanggan');
+
+                const adminReplyHtml = r.adminNote
+                    ? `
+                        <div class="admin-reply-box">
+                            <p class="admin-reply-title">
+                                <svg width="15" height="15"><use href="#ico-message"></use></svg>
+                                <span>Catatan Balasan Admin</span>
+                            </p>
+                            <p style="white-space:pre-line;line-height:1.55;">${escapeHtml(r.adminNote)}</p>
+                        </div>
+                    `
+                    : `
+                        <div class="admin-reply-box" style="background:#f8fafc;border-color:#e2e8f0;color:var(--text-muted);">
+                            <p style="display:flex;align-items:center;gap:6px;">
+                                <svg width="15" height="15"><use href="#ico-clock"></use></svg>
+                                <span>Belum ada catatan balasan dari admin. Tim kami akan segera memperbarui status tiket Anda.</span>
+                            </p>
+                        </div>
+                    `;
+
+                return `
+                    <article class="result-card fade-in">
+                        <div class="card-top-row">
+                            <div>
+                                <span class="ticket-code" style="font-size:16px;">${escapeHtml(ticketCode)}</span>
+                                <p class="meta-date" style="margin-top:2px;">${formatDate(r.createdAt || r.date)}</p>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="info-grid-2">
+                            <div>
+                                <span class="info-label">Nama Pelapor</span>
+                                <span class="info-value">${escapeHtml(r.name || '-')}</span>
+                                <span class="role-tag">${typeText}</span>
+                            </div>
+                            <div>
+                                <span class="info-label">Wilayah</span>
+                                <span class="info-value">${escapeHtml(r.wilayah || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="info-label">Kategori Gangguan</span>
+                                <span class="info-value">${escapeHtml(r.category || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="info-label">Tingkat Urgensi</span>
+                                <div style="margin-top:3px;">${urgencyBadge}</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:4px;">
+                            <span class="info-label" style="margin-bottom:4px;">Detail Keluhan</span>
+                            <p style="font-size:13px;color:var(--text-main);background:var(--bg-subtle);padding:12px;border-radius:12px;border:1px solid var(--border-light);white-space:pre-line;">${escapeHtml(r.description || '-')}</p>
+                        </div>
+
+                        ${adminReplyHtml}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Selesai') {
+                return `<span class="badge done"><span class="status-dot" style="background:#16a34a;"></span>Selesai</span>`;
+            }
+            if (status === 'Diproses') {
+                return `<span class="badge progress"><span class="status-dot" style="background:#2563eb;"></span>Diproses</span>`;
+            }
+            return `<span class="badge pending"><span class="status-dot" style="background:#d97706;"></span>Menunggu</span>`;
+        }
+
+        function getUrgencyBadge(urgency) {
+            if (urgency === 'Tinggi' || urgency === 'Tinggi / Darurat') {
+                return `<span class="badge high">Tinggi</span>`;
+            }
+            if (urgency === 'Sedang') {
+                return `<span class="badge mid">Sedang</span>`;
+            }
+            return `<span class="badge low">Rendah</span>`;
+        }
+
+        function formatDate(isoStr) {
+            if (!isoStr) return '-';
+            try {
+                return new Date(isoStr).toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch {
+                return isoStr;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        window.addEventListener('load', initSyncSystem);
+    </script>
+</body>
+</html>
