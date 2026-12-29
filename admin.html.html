@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SINYAL KITA ADMIN">
+    <title>SINYAL KITA ADMIN - Dasbor Pengelolaan Tiket</title>
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 flex flex-col font-sans antialiased">
+
+    <!-- Inline SVG Sprite untuk ikon ringan & tahan offline -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+        </symbol>
+        <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </symbol>
+        <symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </symbol>
+        <symbol id="ico-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </symbol>
+        <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+        </symbol>
+        <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>
+        </symbol>
+        <symbol id="ico-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </symbol>
+        <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </symbol>
+        <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </symbol>
+        <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+        </symbol>
+        <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+        </symbol>
+        <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </symbol>
+        <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </symbol>
+        <symbol id="ico-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </symbol>
+        <symbol id="ico-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+        </symbol>
+        <symbol id="ico-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </symbol>
+    </svg>
+
+    <!-- Header Utama -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-800 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 text-sky-300">
+                    <svg class="w-6 h-6"><use href="#ico-shield"></use></svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-lg font-extrabold tracking-tight leading-tight">
+                        SINYAL KITA <span class="text-sky-300">ADMIN</span>
+                    </h1>
+                    <p class="text-xs text-indigo-100/90 truncate">Dasbor Pengelolaan Tiket Pelanggan &amp; Agen</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Status Sinkronisasi -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="sync-label">Sinkronisasi Real-time Aktif</span>
+                </div>
+
+                <!-- Kontrol Sesi Admin (Muncul setelah login) -->
+                <div id="header-admin-controls" class="hidden flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold">
+                        <svg class="w-3.5 h-3.5 text-sky-300"><use href="#ico-user"></use></svg>
+                        <span id="header-username-label">admin</span>
+                    </span>
+                    <button type="button" onclick="openAccountModal()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5"><use href="#ico-settings"></use></svg>
+                        <span>Pengaturan Akun</span>
+                    </button>
+                    <button type="button" onclick="handleLogout()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/40 text-rose-100 text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5"><use href="#ico-logout"></use></svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- 1. GERBANG LOGIN ADMIN (USERNAME & PASSWORD)           -->
+    <!-- ====================================================== -->
+    <main id="login-view" class="flex-1 flex items-center justify-center px-4 py-10">
+        <section class="w-full max-w-md bg-white border border-indigo-100 rounded-3xl shadow-xl p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-indigo-900 to-blue-600 text-white flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7"><use href="#ico-lock"></use></svg>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider mb-2">
+                    Akses Khusus Administrator
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Masuk ke Panel Admin</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Kelola laporan gangguan, perbarui status, dan kirim balasan langsung ke pelanggan/agen.
+                </p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label for="login-username" class="block text-sm font-bold text-slate-700 mb-1.5">Username Admin</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4"><use href="#ico-user"></use></svg>
+                        </span>
+                        <input id="login-username" type="text" required autocomplete="username" placeholder="Masukkan username"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-sm font-bold text-slate-700 mb-1.5">Password Admin</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4"><use href="#ico-lock"></use></svg>
+                        </span>
+                        <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan password"
+                            class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        <button type="button" onclick="togglePasswordField('login-password', 'login-eye-icon')"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-500 hover:text-indigo-700 rounded-lg"
+                            aria-label="Tampilkan atau sembunyikan password">
+                            <svg class="w-4 h-4"><use id="login-eye-icon" href="#ico-eye"></use></svg>
+                        </button>
+                    </div>
+                    <p class="text-[11.5px] text-slate-500 mt-1.5">
+                        Kredensial awal: username <strong class="text-slate-700">admin</strong> &bull; password <strong class="text-slate-700">sinyalkita2026</strong>
+                    </p>
+                </div>
+
+                <div id="login-error" class="hidden flex items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                    <svg class="w-4 h-4 shrink-0"><use href="#ico-alert"></use></svg>
+                    <span id="login-error-text">Username atau password tidak sesuai.</span>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white text-sm font-bold shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                    <svg class="w-4 h-4"><use href="#ico-shield"></use></svg>
+                    <span>Masuk ke Dasbor Admin</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- ====================================================== -->
+    <!-- 2. DASBOR UTAMA ADMIN                                  -->
+    <!-- ====================================================== -->
+    <main id="dashboard-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+        <!-- Kartu Ringkasan Tiket -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Ringkasan tiket">
+            <button type="button" id="card-stat-all" onclick="quickFilterStatus('Semua')"
+                class="bg-white border-2 border-blue-500 rounded-2xl p-4 text-left shadow-sm hover:shadow-md transition">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Tiket</p>
+                <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-[11.5px] text-slate-500 mt-0.5">Semua laporan masuk</p>
+            </button>
+
+            <button type="button" id="card-stat-pending" onclick="quickFilterStatus('Menunggu')"
+                class="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm hover:border-amber-300 hover:shadow-md transition">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Menunggu</p>
+                <p id="stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                <p class="text-[11.5px] text-slate-500 mt-0.5">Belum ditangani</p>
+            </button>
+
+            <button type="button" id="card-stat-progress" onclick="quickFilterStatus('Diproses')"
+                class="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm hover:border-blue-300 hover:shadow-md transition">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Diproses</p>
+                <p id="stat-progress" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0</p>
+                <p class="text-[11.5px] text-slate-500 mt-0.5">Sedang ditangani</p>
+            </button>
+
+            <button type="button" id="card-stat-done" onclick="quickFilterStatus('Selesai')"
+                class="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm hover:border-emerald-300 hover:shadow-md transition">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Selesai</p>
+                <p id="stat-done" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                <p class="text-[11.5px] text-slate-500 mt-0.5">Sudah tuntas</p>
+            </button>
+        </section>
+
+        <!-- Panel Pencarian, Filter & Aksi -->
+        <section class="bg-white border border-indigo-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <label for="filter-search" class="block text-xs font-bold text-slate-700 mb-1">Cari Tiket / Nama / Keluhan</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4"><use href="#ico-search"></use></svg>
+                        </span>
+                        <input id="filter-search" type="text" oninput="renderTickets()" placeholder="SKC-..., nama, wilayah..."
+                            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="filter-status" class="block text-xs font-bold text-slate-700 mb-1">Filter Status</label>
+                    <select id="filter-status" onchange="renderTickets()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Menunggu">Menunggu</option>
+                        <option value="Diproses">Diproses</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filter-role" class="block text-xs font-bold text-slate-700 mb-1">Filter Peran</label>
+                    <select id="filter-role" onchange="renderTickets()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Semua">Semua Peran</option>
+                        <option value="Pelanggan">Pelanggan</option>
+                        <option value="Agen">Agen</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filter-voucher" class="block text-xs font-bold text-slate-700 mb-1">Filter Kode Voucher</label>
+                    <input id="filter-voucher" type="text" oninput="renderTickets()" placeholder="Contoh: SKC01..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p id="result-count-label" class="text-xs font-bold text-slate-500">Menampilkan 0 tiket</p>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="resetFilters()"
+                        class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                        Reset Filter
+                    </button>
+                    <button type="button" onclick="manualSync()"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5"><use href="#ico-refresh"></use></svg>
+                        <span>Sinkronkan</span>
+                    </button>
+                    <button type="button" onclick="exportJson()"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5"><use href="#ico-download"></use></svg>
+                        <span>Ekspor JSON</span>
+                    </button>
+                    <button type="button" onclick="openResetModal()"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5"><use href="#ico-trash"></use></svg>
+                        <span>Reset Data</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daftar Tiket Responsif -->
+        <section id="ticket-list" class="space-y-3.5"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>&copy; 2026 <strong class="text-indigo-950">SINYAL KITA ADMIN</strong> &mdash; Sistem Pengelolaan Tiket SINYAL KITA CARE.</p>
+            <p>Sinkron otomatis: <code class="font-mono text-indigo-700">sinyal_kita_reports</code> &amp; <code class="font-mono text-indigo-700">sinyal_kita_sync</code></p>
+        </div>
+    </footer>
+
+    <!-- ====================================================== -->
+    <!-- MODAL DETAIL & BALASAN TIKET                           -->
+    <!-- ====================================================== -->
+    <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-lg bg-white rounded-3xl border border-indigo-100 shadow-2xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+                <div>
+                    <h3 id="modal-ticket-id-title" class="font-mono text-lg font-extrabold text-indigo-950">SKC-2026-000</h3>
+                    <p id="modal-ticket-meta" class="text-xs text-slate-500 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeTicketModal()"
+                    class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition" aria-label="Tutup">
+                    <svg class="w-4 h-4"><use href="#ico-close"></use></svg>
+                </button>
+            </div>
+
+            <div id="modal-ticket-details" class="mt-4 space-y-3 text-sm"></div>
+
+            <form onsubmit="saveTicketUpdate(event)" class="mt-5 pt-4 border-t border-slate-200 space-y-4">
+                <input id="modal-ticket-hidden-id" type="hidden">
+
+                <div>
+                    <label for="modal-status-select" class="block text-sm font-bold text-slate-700 mb-1.5">Ubah Status Tiket</label>
+                    <select id="modal-status-select"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Menunggu">Menunggu</option>
+                        <option value="Diproses">Diproses</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="modal-admin-note" class="block text-sm font-bold text-slate-700 mb-1.5">Catatan / Balasan Admin</label>
+                    <textarea id="modal-admin-note" rows="4"
+                        placeholder="Tuliskan tindakan perbaikan, estimasi waktu, atau balasan untuk pelanggan/agen..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
+                </div>
+
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+                    <button type="button" onclick="closeTicketModal()"
+                        class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white text-sm font-bold inline-flex items-center justify-center gap-1.5 transition">
+                        <svg class="w-4 h-4"><use href="#ico-check"></use></svg>
+                        <span>Simpan &amp; Sinkronkan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL PENGATURAN AKUN ADMIN                            -->
+    <!-- ====================================================== -->
+    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-md bg-white rounded-3xl border border-indigo-100 shadow-2xl p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Pengaturan Akun Admin</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Ubah username dan/atau password dengan verifikasi password saat ini.</p>
+                </div>
+                <button type="button" onclick="closeAccountModal()"
+                    class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition" aria-label="Tutup">
+                    <svg class="w-4 h-4"><use href="#ico-close"></use></svg>
+                </button>
+            </div>
+
+            <form onsubmit="saveAccountChanges(event)" class="mt-4 space-y-3.5">
+                <div>
+                    <label for="acc-current-password" class="block text-xs font-bold text-slate-700 mb-1">Password Saat Ini <span class="text-rose-500">*</span></label>
+                    <div class="relative">
+                        <input id="acc-current-password" type="password" required placeholder="Masukkan password aktif"
+                            class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="button" onclick="togglePasswordField('acc-current-password', 'acc-eye-1')"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-indigo-700">
+                            <svg class="w-4 h-4"><use id="acc-eye-1" href="#ico-eye"></use></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="acc-new-username" class="block text-xs font-bold text-slate-700 mb-1">Username Admin Baru <span class="text-rose-500">*</span></label>
+                    <input id="acc-new-username" type="text" required placeholder="Minimal 3 karakter tanpa spasi"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label for="acc-new-password" class="block text-xs font-bold text-slate-700 mb-1">Password Baru <span class="font-normal text-slate-400">(opsional bila tidak diubah)</span></label>
+                    <div class="relative">
+                        <input id="acc-new-password" type="password" placeholder="Minimal 6 karakter"
+                            class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="button" onclick="togglePasswordField('acc-new-password', 'acc-eye-2')"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-indigo-700">
+                            <svg class="w-4 h-4"><use id="acc-eye-2" href="#ico-eye"></use></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="acc-confirm-password" class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi Password Baru</label>
+                    <input id="acc-confirm-password" type="password" placeholder="Ulangi password baru"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div id="acc-error" class="hidden flex items-center gap-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                    <svg class="w-4 h-4 shrink-0"><use href="#ico-alert"></use></svg>
+                    <span id="acc-error-text">Gagal menyimpan perubahan.</span>
+                </div>
+
+                <div class="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+                    <button type="button" onclick="closeAccountModal()"
+                        class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white text-sm font-bold inline-flex items-center justify-center gap-1.5 transition">
+                        <svg class="w-4 h-4"><use href="#ico-key"></use></svg>
+                        <span>Simpan Akun</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL KONFIRMASI RESET DATA                            -->
+    <!-- ====================================================== -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white rounded-3xl border border-rose-100 shadow-2xl p-6 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                <svg class="w-6 h-6"><use href="#ico-trash"></use></svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Reset Semua Data Tiket?</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                Daftar tiket pada penyimpanan bersama akan dikembalikan ke data contoh awal. Tindakan ini disinkronkan ke tab lain.
+            </p>
+            <div class="mt-5 flex flex-col-reverse sm:flex-row gap-2">
+                <button type="button" onclick="closeResetModal()"
+                    class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmResetData()"
+                    class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">
+                    Ya, Reset Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] bg-indigo-950 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0"><use href="#ico-check"></use></svg>
+        <span id="toast-text">Berhasil</span>
+    </div>
+
+    <script>
+        // =====================================================================
+        // KONSTANTA & PENYIMPANAN AMAN (localStorage + FALLBACK MEMORI)
+        // =====================================================================
+        const STORAGE_REPORTS_KEY = 'sinyal_kita_reports';
+        const STORAGE_CREDS_KEY = 'sinyal_kita_admin_creds';
+        const STORAGE_SESSION_KEY = 'sinyal_kita_admin_session';
+        const SYNC_CHANNEL_NAME = 'sinyal_kita_sync';
+
+        const DEFAULT_CREDS = { username: 'admin', password: 'sinyalkita2026' };
+
+        const memoryFallback = new Map();
+        let syncChannel = null;
+        let tickets = [];
+        let session = null;
+
+        function safeGet(key) {
+            try {
+                const v = window.localStorage.getItem(key);
+                if (v !== null) return v;
+            } catch {
+                // Gunakan fallback memori jika localStorage diblokir
+            }
+            return memoryFallback.has(key) ? memoryFallback.get(key) : null;
+        }
+
+        function safeSet(key, value) {
+            const str = String(value);
+            memoryFallback.set(key, str);
+            try {
+                window.localStorage.setItem(key, str);
+            } catch {
+                // Tetap tersimpan di fallback memori
+            }
+        }
+
+        function safeRemove(key) {
+            memoryFallback.delete(key);
+            try {
+                window.localStorage.removeItem(key);
+            } catch {
+                // Abaikan jika gagal menghapus
+            }
+        }
+
+        // Data contoh awal bila penyimpanan laporan kosong
+        function getInitialSamples() {
+            const now = Date.now();
+            return [
+                {
+                    ticketId: 'SKC-2026-101',
+                    reporterType: 'Pelanggan',
+                    agentCode: '',
+                    voucherCode: 'VCH-7712A',
+                    name: 'Budi Santoso',
+                    wilayah: 'Pringgabaya Utara',
+                    phone: '081234567890',
+                    category: 'Gangguan Sinyal / Jaringan',
+                    urgency: 'Tinggi',
+                    description: 'Internet putus sejak pukul 19.30, lampu LOS pada modem berkedip merah.',
+                    status: 'Menunggu',
+                    adminNote: '',
+                    createdAt: new Date(now - 3600000 * 5).toISOString(),
+                    updatedAt: ''
+                },
+                {
+                    ticketId: 'SKC-2026-102',
+                    reporterType: 'Agen',
+                    agentCode: 'A1',
+                    voucherCode: 'AGN-2026B',
+                    name: 'Siti Rahma',
+                    wilayah: 'Masbagik Timur',
+                    phone: '085298765432',
+                    category: 'Kendala Transaksi / Agen',
+                    urgency: 'Sedang',
+                    description: 'Aktivasi 3 voucher pelanggan tertunda di sistem, mohon pengecekan status transaksi.',
+                    status: 'Diproses',
+                    adminNote: 'Sedang dicek oleh tim billing pusat. Estimasi selesai 15 menit.',
+                    createdAt: new Date(now - 3600000 * 2).toISOString(),
+                    updatedAt: new Date(now - 1800000).toISOString()
+                },
+                {
+                    ticketId: 'SKC-2026-103',
+                    reporterType: 'Pelanggan',
+                    agentCode: '',
+                    voucherCode: 'VCH-4490C',
+                    name: 'Andi Wijaya',
+                    wilayah: 'Selong Kota',
+                    phone: '087811223344',
+                    category: 'Keluhan Layanan',
+                    urgency: 'Rendah',
+                    description: 'Koneksi sempat lambat pagi hari sekitar jam 08.00, sekarang sudah agak membaik.',
+                    status: 'Selesai',
+                    adminNote: 'Jalur area Selong Kota sudah dioptimalkan dan kembali normal.',
+                    createdAt: new Date(now - 86400000).toISOString(),
+                    updatedAt: new Date(now - 3600000 * 12).toISOString()
+                }
+            ];
+        }
+
+        // =====================================================================
+        // KREDENSIAL & AUTENTIKASI ADMIN
+        // =====================================================================
+        function loadCreds() {
+            try {
+                const raw = safeGet(STORAGE_CREDS_KEY);
+                if (!raw) return { ...DEFAULT_CREDS };
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.username === 'string' && typeof parsed.password === 'string') {
+                    return {
+                        username: parsed.username.trim() || DEFAULT_CREDS.username,
+                        password: parsed.password || DEFAULT_CREDS.password
+                    };
+                }
+            } catch {
+                // Gunakan default
+            }
+            return { ...DEFAULT_CREDS };
+        }
+
+        function saveCreds(username, password) {
+            safeSet(STORAGE_CREDS_KEY, JSON.stringify({ username, password, updatedAt: new Date().toISOString() }));
+        }
+
+        function loadSession() {
+            try {
+                const raw = safeGet(STORAGE_SESSION_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return parsed && parsed.loggedIn ? parsed : null;
+            } catch {
+                return null;
+            }
+        }
+
+        window.togglePasswordField = function(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            if (icon) icon.setAttribute('href', show ? '#ico-eye-off' : '#ico-eye');
+        };
+
+        window.handleLogin = function(e) {
+            e.preventDefault();
+            const userEl = document.getElementById('login-username');
+            const passEl = document.getElementById('login-password');
+            const errBox = document.getElementById('login-error');
+            const errTxt = document.getElementById('login-error-text');
+
+            const inputUser = (userEl.value || '').trim();
+            const inputPass = passEl.value || '';
+
+            if (!inputUser || !inputPass) {
+                errTxt.textContent = 'Username dan password wajib diisi.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const creds = loadCreds();
+            if (inputUser.toLowerCase() !== creds.username.toLowerCase() || inputPass !== creds.password) {
+                errTxt.textContent = 'Username atau password admin salah. Silakan periksa kembali.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            session = { loggedIn: true, username: creds.username, loginAt: new Date().toISOString() };
+            safeSet(STORAGE_SESSION_KEY, JSON.stringify(session));
+            passEl.value = '';
+            updateAuthUI();
+            showToast(`Selamat datang, ${creds.username}`);
+        };
+
+        window.handleLogout = function() {
+            session = null;
+            safeRemove(STORAGE_SESSION_KEY);
+            updateAuthUI();
+            showToast('Anda telah keluar dari panel admin');
+        };
+
+        function updateAuthUI() {
+            const loginView = document.getElementById('login-view');
+            const dashView = document.getElementById('dashboard-view');
+            const controls = document.getElementById('header-admin-controls');
+            const userLabel = document.getElementById('header-username-label');
+
+            if (session && session.loggedIn) {
+                loginView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                controls.classList.remove('hidden');
+                userLabel.textContent = session.username;
+                renderTickets();
+            } else {
+                loginView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                controls.classList.add('hidden');
+            }
+        }
+
+        // Pengaturan Akun Admin (Ganti Username / Password)
+        window.openAccountModal = function() {
+            const creds = loadCreds();
+            document.getElementById('acc-current-password').value = '';
+            document.getElementById('acc-new-username').value = creds.username;
+            document.getElementById('acc-new-password').value = '';
+            document.getElementById('acc-confirm-password').value = '';
+            document.getElementById('acc-error').classList.add('hidden');
+            document.getElementById('account-modal').classList.remove('hidden');
+        };
+
+        window.closeAccountModal = function() {
+            document.getElementById('account-modal').classList.add('hidden');
+        };
+
+        window.saveAccountChanges = function(e) {
+            e.preventDefault();
+            const currentPass = document.getElementById('acc-current-password').value || '';
+            const newUsername = (document.getElementById('acc-new-username').value || '').trim();
+            const newPassword = document.getElementById('acc-new-password').value || '';
+            const confirmPassword = document.getElementById('acc-confirm-password').value || '';
+            const errBox = document.getElementById('acc-error');
+            const errTxt = document.getElementById('acc-error-text');
+
+            const creds = loadCreds();
+            if (currentPass !== creds.password) {
+                errTxt.textContent = 'Password saat ini tidak sesuai.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (newUsername.length < 3 || /\s/.test(newUsername)) {
+                errTxt.textContent = 'Username baru minimal 3 karakter dan tanpa spasi.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            let finalPass = creds.password;
+            if (newPassword.length > 0 || confirmPassword.length > 0) {
+                if (newPassword.length < 6) {
+                    errTxt.textContent = 'Password baru minimal 6 karakter.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                if (newPassword !== confirmPassword) {
+                    errTxt.textContent = 'Konfirmasi password baru tidak cocok.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                finalPass = newPassword;
+            }
+
+            errBox.classList.add('hidden');
+            saveCreds(newUsername, finalPass);
+            session = { ...session, username: newUsername };
+            safeSet(STORAGE_SESSION_KEY, JSON.stringify(session));
+            updateAuthUI();
+            closeAccountModal();
+            showToast('Akun admin berhasil diperbarui');
+        };
+
+        // =====================================================================
+        // SINKRONISASI DATA TIKET REAL-TIME
+        // =====================================================================
+        function loadTickets() {
+            try {
+                const raw = safeGet(STORAGE_REPORTS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return sortTickets(parsed);
+                    }
+                }
+            } catch {
+                // Abaikan error parse dan gunakan data contoh
+            }
+            const samples = getInitialSamples();
+            persistTickets(samples, false);
+            return samples;
+        }
+
+        function sortTickets(list) {
+            return [...list].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        }
+
+        function persistTickets(list, broadcast = true) {
+            const sorted = sortTickets(list);
+            tickets = sorted;
+            safeSet(STORAGE_REPORTS_KEY, JSON.stringify(sorted));
+            if (broadcast && syncChannel) {
+                try {
+                    syncChannel.postMessage({ type: 'reports_updated', reports: sorted, timestamp: Date.now() });
+                } catch {
+                    // Abaikan jika BroadcastChannel gagal mengirim
+                }
+            }
+        }
+
+        function setupSync() {
+            try {
+                if ('BroadcastChannel' in window) {
+                    syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+                    syncChannel.onmessage = (event) => {
+                        const data = event.data;
+                        if (data && Array.isArray(data.reports)) {
+                            tickets = sortTickets(data.reports);
+                            safeSet(STORAGE_REPORTS_KEY, JSON.stringify(tickets));
+                            if (session && session.loggedIn) renderTickets();
+                            showToast('Data tiket tersinkronisasi real-time');
+                        }
+                    };
+                }
+            } catch {
+                document.getElementById('sync-label').textContent = 'Sinkronisasi Lokal Aktif';
+            }
+
+            window.addEventListener('storage', (event) => {
+                if (event.key === STORAGE_REPORTS_KEY) {
+                    tickets = loadTickets();
+                    if (session && session.loggedIn) renderTickets();
+                }
+            });
+        }
+
+        window.manualSync = function() {
+            tickets = loadTickets();
+            renderTickets();
+            showToast('Sinkronisasi data selesai');
+        };
+
+        // =====================================================================
+        // RENDER STATISTIK, FILTER & DAFTAR TIKET
+        // =====================================================================
+        window.quickFilterStatus = function(status) {
+            document.getElementById('filter-status').value = status;
+            renderTickets();
+        };
+
+        window.resetFilters = function() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-status').value = 'Semua';
+            document.getElementById('filter-role').value = 'Semua';
+            document.getElementById('filter-voucher').value = '';
+            renderTickets();
+        };
+
+        function updateSummaryCards() {
+            const total = tickets.length;
+            const pending = tickets.filter(t => (t.status || 'Menunggu') === 'Menunggu').length;
+            const progress = tickets.filter(t => t.status === 'Diproses').length;
+            const done = tickets.filter(t => t.status === 'Selesai').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-progress').textContent = progress;
+            document.getElementById('stat-done').textContent = done;
+
+            const active = document.getElementById('filter-status').value;
+            const map = [
+                ['card-stat-all', 'Semua', 'border-blue-500'],
+                ['card-stat-pending', 'Menunggu', 'border-amber-500'],
+                ['card-stat-progress', 'Diproses', 'border-blue-500'],
+                ['card-stat-done', 'Selesai', 'border-emerald-500']
+            ];
+            map.forEach(([id, val, colorCls]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('border-2', 'border-blue-500', 'border-amber-500', 'border-emerald-500', 'border-slate-200');
+                if (active === val) {
+                    el.classList.add('border-2', colorCls);
+                } else {
+                    el.classList.add('border', 'border-slate-200');
+                }
+            });
+        }
+
+        window.renderTickets = function() {
+            updateSummaryCards();
+
+            const q = (document.getElementById('filter-search').value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('filter-status').value;
+            const roleFilter = document.getElementById('filter-role').value;
+            const voucherFilter = (document.getElementById('filter-voucher').value || '').trim().toLowerCase();
+
+            const filtered = tickets.filter(t => {
+                const st = t.status || 'Menunggu';
+                const role = t.reporterType || 'Pelanggan';
+                const vch = String(t.voucherCode || '').toLowerCase();
+
+                if (statusFilter !== 'Semua' && st !== statusFilter) return false;
+                if (roleFilter !== 'Semua' && role !== roleFilter) return false;
+                if (voucherFilter && !vch.includes(voucherFilter)) return false;
+
+                if (q) {
+                    const text = [t.ticketId, t.name, t.wilayah, t.phone, t.category, t.description, t.voucherCode]
+                        .map(x => String(x || '').toLowerCase()).join(' ');
+                    if (!text.includes(q)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('result-count-label').textContent = `Menampilkan ${filtered.length} dari ${tickets.length} tiket`;
+
+            const container = document.getElementById('ticket-list');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white border-2 border-dashed border-indigo-200 rounded-2xl p-10 text-center">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <svg class="w-6 h-6"><use href="#ico-inbox"></use></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Tidak ada tiket ditemukan</h3>
+                        <p class="text-xs text-slate-500 mt-1">Ubah kata kunci pencarian atau reset filter untuk melihat semua laporan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(t => {
+                const id = escapeHtml(t.ticketId || t.id || '-');
+                const roleLabel = t.reporterType === 'Agen' && t.agentCode
+                    ? `Agen (${escapeHtml(t.agentCode)})`
+                    : escapeHtml(t.reporterType || 'Pelanggan');
+                const noteHtml = t.adminNote
+                    ? `<div class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-800">
+                           <strong class="text-blue-700 block mb-0.5">Balasan Admin:</strong>
+                           <span class="whitespace-pre-line">${escapeHtml(t.adminNote)}</span>
+                       </div>`
+                    : '';
+
+                return `
+                    <article onclick="openTicketModal('${id}')"
+                        class="bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-md rounded-2xl p-4 sm:p-5 cursor-pointer transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-sm sm:text-base font-extrabold text-indigo-950">${id}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${roleLabel}</span>
+                                ${t.voucherCode ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px] font-bold">${escapeHtml(t.voucherCode)}</span>` : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${getUrgencyBadge(t.urgency)}
+                                ${getStatusBadge(t.status || 'Menunggu')}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 py-3 text-xs sm:text-sm">
+                            <div>
+                                <span class="block text-[10.5px] font-bold uppercase text-slate-400">Pelapor</span>
+                                <span class="font-semibold text-slate-800">${escapeHtml(t.name || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10.5px] font-bold uppercase text-slate-400">Wilayah / HP</span>
+                                <span class="font-semibold text-slate-800">${escapeHtml(t.wilayah || '-')}</span>
+                                <span class="block text-[11.5px] text-slate-500">${escapeHtml(t.phone || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10.5px] font-bold uppercase text-slate-400">Kategori</span>
+                                <span class="font-semibold text-slate-800">${escapeHtml(t.category || '-')}</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200/80 rounded-xl p-3 line-clamp-2 whitespace-pre-line">${escapeHtml(t.description || '-')}</p>
+                        ${noteHtml}
+
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                            <span>Masuk: ${formatDate(t.createdAt)}</span>
+                            <span class="font-bold text-indigo-700">Ketuk untuk kelola &rarr;</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        };
+
+        // =====================================================================
+        // MODAL DETAIL, EKSPOR JSON & RESET DATA
+        // =====================================================================
+        window.openTicketModal = function(ticketId) {
+            const found = tickets.find(t => (t.ticketId || t.id) === ticketId);
+            if (!found) return;
+
+            document.getElementById('modal-ticket-hidden-id').value = found.ticketId || found.id;
+            document.getElementById('modal-ticket-id-title').textContent = found.ticketId || found.id;
+            document.getElementById('modal-ticket-meta').textContent = `Masuk: ${formatDate(found.createdAt)} • Voucher: ${found.voucherCode || '-'}`;
+            document.getElementById('modal-status-select').value = found.status || 'Menunggu';
+            document.getElementById('modal-admin-note').value = found.adminNote || '';
+
+            document.getElementById('modal-ticket-details').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="block text-[10px] font-bold uppercase text-slate-400">Pelapor</span>
+                        <span class="font-semibold text-slate-900">${escapeHtml(found.name || '-')} (${escapeHtml(found.reporterType || 'Pelanggan')})</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="block text-[10px] font-bold uppercase text-slate-400">Wilayah / Kontak</span>
+                        <span class="font-semibold text-slate-900">${escapeHtml(found.wilayah || '-')} • ${escapeHtml(found.phone || '-')}</span>
+                    </div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Detail Keluhan</span>
+                    <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line">${escapeHtml(found.description || '-')}</p>
+                </div>
+            `;
+
+            document.getElementById('ticket-modal').classList.remove('hidden');
+        };
+
+        window.closeTicketModal = function() {
+            document.getElementById('ticket-modal').classList.add('hidden');
+        };
+
+        window.saveTicketUpdate = function(e) {
+            e.preventDefault();
+            const targetId = document.getElementById('modal-ticket-hidden-id').value;
+            const nextStatus = document.getElementById('modal-status-select').value;
+            const nextNote = document.getElementById('modal-admin-note').value.trim();
+
+            const updated = tickets.map(t => {
+                if ((t.ticketId || t.id) !== targetId) return t;
+                return {
+                    ...t,
+                    status: nextStatus,
+                    adminNote: nextNote,
+                    updatedAt: new Date().toISOString()
+                };
+            });
+
+            persistTickets(updated, true);
+            renderTickets();
+            closeTicketModal();
+            showToast(`Tiket ${targetId} disimpan (${nextStatus})`);
+        };
+
+        window.exportJson = function() {
+            try {
+                const blob = new Blob([JSON.stringify(tickets, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `sinyal_kita_reports_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Data tiket berhasil diekspor ke JSON');
+            } catch {
+                showToast('Gagal mengekspor data JSON');
+            }
+        };
+
+        window.openResetModal = function() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        };
+
+        window.closeResetModal = function() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        };
+
+        window.confirmResetData = function() {
+            persistTickets(getInitialSamples(), true);
+            renderTickets();
+            closeResetModal();
+            showToast('Data tiket berhasil direset ke contoh awal');
+        };
+
+        // =====================================================================
+        // UTILITAS UI
+        // =====================================================================
+        function getStatusBadge(status) {
+            if (status === 'Selesai') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Selesai</span>`;
+            }
+            if (status === 'Diproses') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>Diproses</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Menunggu</span>`;
+        }
+
+        function getUrgencyBadge(urgency) {
+            if (urgency === 'Tinggi') {
+                return `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10.5px] font-bold">Tinggi</span>`;
+            }
+            if (urgency === 'Rendah') {
+                return `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10.5px] font-bold">Rendah</span>`;
+            }
+            return `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10.5px] font-bold">Sedang</span>`;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '-';
+            try {
+                return new Date(iso).toLocaleDateString('id-ID', {
+                    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+            } catch {
+                return iso;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        // =====================================================================
+        // REGISTRASI PWA DASAR (MANIFEST DATA URL & INLINE SERVICE WORKER)
+        // =====================================================================
+        function initPwa() {
+            try {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#1e1b4b"/><path fill="#7dd3fc" d="M96 34l54 22v44c0 38-23 70-54 80-31-10-54-42-54-80V56l54-22zm-12 65l12 12 26-26-8-8-18 18-4-4-8 8z"/></svg>`;
+                const iconDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+                const manifest = {
+                    name: 'SINYAL KITA ADMIN',
+                    short_name: 'SK Admin',
+                    description: 'Panel Pengelolaan Tiket Pelanggan & Agen SINYAL KITA CARE',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#f1f5f9',
+                    theme_color: '#1e1b4b',
+                    icons: [
+                        { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifest))}`;
+                document.head.appendChild(link);
+
+                if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                    const swCode = `
+                        const CACHE = 'sinyal-kita-admin-v1';
+                        self.addEventListener('install', (e) => {
+                            e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./'])).catch(() => {}));
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+                    `;
+                    const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch {
+                // Abaikan bila lingkungan preview membatasi PWA
+            }
+        }
+
+        // Inisialisasi Aplikasi
+        window.addEventListener('load', () => {
+            initPwa();
+            setupSync();
+            tickets = loadTickets();
+            session = loadSession();
+            updateAuthUI();
+        });
+    </script>
+</body>
+</html>
