@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e1b4b" />
   <title>SINYAL KITA ADMIN — Portal Login & Dasbor Tiket</title>
   <style>
     :root {
       --bg: #eef2f6;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
+      --surface-alt: #f8fafc;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
@@ -26,7 +26,7 @@
       --err-ink: #991b1b;
       --radius-lg: 18px;
       --radius-md: 12px;
-      --radius-sm: 9px;
+      --radius-sm: 10px;
       --shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.16);
     }
 
@@ -44,16 +44,16 @@
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
     .topbar {
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
       color: #ffffff;
-      padding: 20px 16px 28px;
+      padding: 22px 16px 30px;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
-      box-shadow: 0 12px 24px -12px rgba(30, 27, 75, 0.4);
+      box-shadow: 0 14px 26px -14px rgba(30, 27, 75, 0.45);
     }
 
     .topbar-inner {
@@ -68,28 +68,29 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: 0.01em;
     }
 
     .brand-sub {
-      margin: 3px 0 0;
-      font-size: 0.82rem;
+      margin: 4px 0 0;
+      font-size: 0.84rem;
       color: #c7d2fe;
     }
 
-    .status-pill {
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #ffffff;
+      white-space: nowrap;
     }
 
     .dot {
@@ -104,7 +105,6 @@
       background: #4ade80;
     }
 
-    /* Main Layout */
     .container {
       max-width: 1080px;
       margin: -14px auto 44px;
@@ -122,15 +122,14 @@
       box-shadow: var(--shadow);
     }
 
-    /* Login Card */
     .login-card {
       max-width: 440px;
       width: 100%;
-      margin: 12px auto 0;
+      margin: 10px auto 0;
       padding: 24px 20px;
     }
 
-    .login-badge {
+    .eyebrow {
       display: inline-block;
       background: var(--primary-soft);
       color: var(--primary);
@@ -138,9 +137,9 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      margin-bottom: 10px;
     }
 
     .login-title {
@@ -151,7 +150,7 @@
 
     .login-desc {
       margin: 0 0 16px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
@@ -163,7 +162,7 @@
       padding: 10px 12px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: none;
     }
 
@@ -175,13 +174,12 @@
       margin-top: 14px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
+      background: var(--surface-alt);
       border: 1px dashed #cbd5e1;
       font-size: 0.76rem;
       color: var(--muted);
     }
 
-    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,7 +220,6 @@
       color: var(--muted);
     }
 
-    /* Sections & Forms */
     .card-head {
       display: flex;
       align-items: center;
@@ -244,7 +241,7 @@
       color: var(--muted);
     }
 
-    .session-bar {
+    .session-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -261,7 +258,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .grid-2 {
@@ -367,7 +364,6 @@
       font-size: 0.78rem;
     }
 
-    /* Ticket List */
     .ticket-list {
       display: flex;
       flex-direction: column;
@@ -376,7 +372,7 @@
 
     .ticket-card {
       border: 1px solid var(--line);
-      background: var(--surface-subtle);
+      background: var(--surface-alt);
       border-radius: var(--radius-md);
       padding: 14px;
       display: flex;
@@ -454,7 +450,7 @@
       transform: translateX(-50%);
       background: #0f172a;
       color: #ffffff;
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -476,9 +472,9 @@
         <h1 class="brand-title">SINYAL KITA ADMIN</h1>
         <p class="brand-sub">Sistem Pengelolaan Tiket Gangguan Pelanggan &amp; Agen</p>
       </div>
-      <div class="status-pill">
+      <div class="sync-pill">
         <span class="dot" id="syncDot"></span>
-        <span id="syncText">Mode Lokal</span>
+        <span id="syncText">Menghubungkan...</span>
       </div>
     </div>
   </header>
@@ -486,7 +482,7 @@
   <main class="container">
     <!-- Gerbang Login Admin -->
     <section id="loginGate" class="card login-card" aria-label="Login Administrator">
-      <span class="login-badge">Akses Terbatas</span>
+      <span class="eyebrow">Akses Administrator</span>
       <h2 class="login-title">Masuk ke Dasbor Admin</h2>
       <p class="login-desc">Masukkan username dan password administrator untuk mengelola tiket masuk.</p>
 
@@ -516,34 +512,32 @@
         </div>
 
         <div class="btn-row">
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Dasbor</button>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">Masuk Dasbor</button>
         </div>
       </form>
 
       <div class="hint-box">
-        Kredensial awal: username <strong>admin</strong> • password <strong>sinyalkita123</strong><br />
-        (Dapat diubah setelah masuk melalui menu <strong>Pengaturan Akun</strong>).
+        Akun awal: username <strong>admin</strong> • password <strong>sinyalkita123</strong><br />
+        (Dapat diganti setelah masuk di menu <strong>Pengaturan Akun</strong>).
       </div>
     </section>
 
-    <!-- Konten Dasbor Admin (Tampil Setelah Login Berhasil) -->
+    <!-- Konten Dasbor Admin -->
     <div id="adminDashboard" style="display: none;">
       <div style="display: flex; flex-direction: column; gap: 14px;">
-        <!-- Baris Sesi Admin & Pengaturan -->
+        <!-- Baris Sesi & Pengaturan -->
         <section class="card">
-          <div class="session-bar">
+          <div class="session-row">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span class="user-chip">Admin: <strong id="activeAdminLabel">admin</strong></span>
-              <span class="card-sub">Sesi administrator aktif</span>
+              <span class="user-chip">Admin: <span id="activeAdminLabel">admin</span></span>
+              <span class="card-sub">Terhubung otomatis ke database tiket</span>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn btn-soft btn-sm" id="toggleAccountBtn">Pengaturan Akun</button>
-              <button type="button" class="btn btn-soft btn-sm" id="toggleCloudBtn">Koneksi Cloud</button>
               <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Keluar</button>
             </div>
           </div>
 
-          <!-- Panel Ubah Username & Password -->
           <div id="accountPanel" style="display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);">
             <h3 class="card-title" style="margin-bottom: 10px;">Ubah Kredensial Login Admin</h3>
             <div class="grid-2">
@@ -558,24 +552,6 @@
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-primary" id="saveCredsBtn">Simpan Akun Baru</button>
-            </div>
-          </div>
-
-          <!-- Panel URL Firebase Realtime Database -->
-          <div id="cloudPanel" style="display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);">
-            <h3 class="card-title" style="margin-bottom: 6px;">Sinkronisasi Firebase Realtime Database</h3>
-            <p class="card-sub" style="margin-bottom: 10px;">Gunakan URL Firebase yang sama dengan halaman pelanggan (<code>index.html</code>) pada path <code>/tickets.json</code>.</p>
-            <div class="field">
-              <label for="dbUrlInput">URL Firebase Realtime Database</label>
-              <input
-                type="url"
-                id="dbUrlInput"
-                placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app"
-              />
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary" id="saveDbBtn">Simpan &amp; Sinkronkan</button>
-              <button type="button" class="btn btn-soft" id="clearDbBtn">Mode Lokal</button>
             </div>
           </div>
         </section>
@@ -658,21 +634,27 @@
   <div class="notice" id="notice"></div>
 
   <script>
+    // Isi URL Firebase Realtime Database Anda di bawah ini (tanpa garis miring di akhir)
+    const DEFAULT_FIREBASE_URL = "GANTI_DENGAN_URL_FIREBASE_ANDA";
+
     const AUTH_CREDS_KEY = "sinyal_kita_admin_creds_v1";
     const AUTH_SESSION_KEY = "sinyal_kita_admin_logged_in_v1";
-    const DB_URL_KEY = "sinyal_kita_firebase_url_v1";
     const LOCAL_TICKETS_KEY = "sinyal_kita_tickets_sync_v1";
+    const CHANNEL_NAME = "sinyal_kita_sync_channel_v1";
 
     const DEFAULT_CREDS = {
       username: "admin",
       password: "sinyalkita123"
     };
 
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
     const loginGate = document.getElementById("loginGate");
     const adminDashboard = document.getElementById("adminDashboard");
     const loginForm = document.getElementById("loginForm");
     const loginUsername = document.getElementById("loginUsername");
     const loginPassword = document.getElementById("loginPassword");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
     const loginError = document.getElementById("loginError");
     const activeAdminLabel = document.getElementById("activeAdminLabel");
 
@@ -682,14 +664,6 @@
     const newPasswordInput = document.getElementById("newPasswordInput");
     const saveCredsBtn = document.getElementById("saveCredsBtn");
     const logoutBtn = document.getElementById("logoutBtn");
-
-    const syncDot = document.getElementById("syncDot");
-    const syncText = document.getElementById("syncText");
-    const toggleCloudBtn = document.getElementById("toggleCloudBtn");
-    const cloudPanel = document.getElementById("cloudPanel");
-    const dbUrlInput = document.getElementById("dbUrlInput");
-    const saveDbBtn = document.getElementById("saveDbBtn");
-    const clearDbBtn = document.getElementById("clearDbBtn");
 
     const statTotal = document.getElementById("statTotal");
     const statMenunggu = document.getElementById("statMenunggu");
@@ -708,9 +682,18 @@
     const ticketList = document.getElementById("ticketList");
     const notice = document.getElementById("notice");
 
+    const broadcast = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
+
     let allTickets = [];
 
+    function notifyPeers(payload) {
+      try {
+        if (broadcast) broadcast.postMessage(payload);
+      } catch {}
+    }
+
     function showNotice(msg) {
+      if (!notice) return;
       notice.textContent = msg;
       notice.classList.add("show");
       clearTimeout(window.__nTimer);
@@ -737,4 +720,346 @@
           password: String(parsed.password || DEFAULT_CREDS.password)
         };
       } catch {
-        return { ...DEFAULT_CRE
+        return { ...DEFAULT_CREDS };
+      }
+    }
+
+    function isLoggedIn() {
+      try {
+        return sessionStorage.getItem(AUTH_SESSION_KEY) === "1" || window.__adminLoggedIn === true;
+      } catch {
+        return window.__adminLoggedIn === true;
+      }
+    }
+
+    function setLoggedInState(val) {
+      window.__adminLoggedIn = val;
+      try {
+        if (val) sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+        else sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch {}
+    }
+
+    function getDbBaseUrl() {
+      const raw = (DEFAULT_FIREBASE_URL || "").trim().replace(/\/+$/, "");
+      if (!raw || raw.includes("GANTI_DENGAN_URL_FIREBASE_ANDA")) return "";
+      return raw;
+    }
+
+    function updateSyncBadge(connected) {
+      const base = getDbBaseUrl();
+      if (!base) {
+        syncDot.classList.remove("online");
+        syncText.textContent = "Mode Lokal";
+        return;
+      }
+      if (connected) {
+        syncDot.classList.add("online");
+        syncText.textContent = "Sinkronisasi Otomatis";
+      } else {
+        syncDot.classList.remove("online");
+        syncText.textContent = "Menunggu Koneksi";
+      }
+    }
+
+    function readLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_TICKETS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeLocal(list) {
+      try {
+        localStorage.setItem(LOCAL_TICKETS_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    async function fetchTickets() {
+      const base = getDbBaseUrl();
+      if (!base) {
+        updateSyncBadge(false);
+        allTickets = readLocal();
+        render();
+        return;
+      }
+      try {
+        const res = await fetch(${base}/tickets.json);
+        if (!res.ok) throw new Error("Fetch failed");
+        const data = await res.json();
+        updateSyncBadge(true);
+        if (!data || typeof data !== "object") {
+          allTickets = [];
+        } else {
+          allTickets = Object.entries(data).map(([id, item]) => ({ id, ...item }));
+          allTickets.sort((a, b) => new Date(b.dibuatPada || 0) - new Date(a.dibuatPada || 0));
+        }
+        writeLocal(allTickets);
+      } catch {
+        updateSyncBadge(false);
+        allTickets = readLocal();
+        showNotice("Gagal memuat dari Firebase. Menampilkan data lokal.");
+      }
+      render();
+    }
+
+    async function updateStatus(ticket, newStatus) {
+      ticket.status = newStatus;
+      const base = getDbBaseUrl();
+      if (base && ticket.id) {
+        try {
+          await fetch(${base}/tickets/${encodeURIComponent(ticket.id)}.json, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: newStatus })
+          });
+          updateSyncBadge(true);
+        } catch {
+          updateSyncBadge(false);
+          showNotice("Gagal memperbarui status ke cloud.");
+        }
+      }
+      writeLocal(allTickets);
+      notifyPeers({ type: "tickets_changed" });
+      render();
+      showNotice(Status ${ticket.kode || "tiket"} diubah menjadi ${newStatus}.);
+    }
+
+    async function deleteTicket(ticket) {
+      if (!confirm(Hapus tiket ${ticket.kode || ""}?)) return;
+      const base = getDbBaseUrl();
+      if (base && ticket.id) {
+        try {
+          await fetch(${base}/tickets/${encodeURIComponent(ticket.id)}.json, {
+            method: "DELETE"
+          });
+          updateSyncBadge(true);
+        } catch {
+          updateSyncBadge(false);
+          showNotice("Gagal menghapus tiket di cloud.");
+        }
+      }
+      allTickets = allTickets.filter((t) => (ticket.id ? t.id !== ticket.id : t.kode !== ticket.kode));
+      writeLocal(allTickets);
+      notifyPeers({ type: "tickets_changed" });
+      render();
+      showNotice("Tiket berhasil dihapus.");
+    }
+
+    function esc(str) {
+      const div = document.createElement("div");
+      div.textContent = str || "";
+      return div.innerHTML;
+    }
+
+    function render() {
+      const total = allTickets.length;
+      const menunggu = allTickets.filter((t) => (t.status || "Menunggu") === "Menunggu").length;
+      const diproses = allTickets.filter((t) => t.status === "Diproses").length;
+      const selesai = allTickets.filter((t) => t.status === "Selesai").length;
+
+      statTotal.textContent = total;
+      statMenunggu.textContent = menunggu;
+      statDiproses.textContent = diproses;
+      statSelesai.textContent = selesai;
+
+      const q = searchInput.value.trim().toLowerCase();
+      const stFilter = filterStatus.value;
+      const pFilter = filterPeran.value;
+      const vFilter = filterVoucher.value.trim().toUpperCase();
+
+      const filtered = allTickets.filter((t) => {
+        if (stFilter && (t.status || "Menunggu") !== stFilter) return false;
+        if (pFilter && (t.peran || "Pelanggan") !== pFilter) return false;
+        if (vFilter && !String(t.voucher || "").toUpperCase().includes(vFilter)) return false;
+        if (q) {
+          const hay = ${t.kode || ""} ${t.nama || ""} ${t.wilayah || ""} ${t.keluhan || ""} ${t.voucher || ""}.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countLabel.textContent = Menampilkan ${filtered.length} dari ${total} tiket;
+
+      if (!filtered.length) {
+        ticketList.innerHTML = <div class="empty">Tidak ada tiket yang sesuai dengan filter atau belum ada laporan masuk.</div>;
+        return;
+      }
+
+      ticketList.innerHTML = filtered
+        .map((t) => {
+          const st = t.status || "Menunggu";
+          const pillCls =
+            st === "Selesai" ? "pill-selesai" : st === "Diproses" ? "pill-diproses" : "pill-menunggu";
+          const waktu = t.dibuatPada
+            ? new Date(t.dibuatPada).toLocaleString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+              })
+            : "-";
+
+          return `
+            <article class="ticket-card">
+              <div class="ticket-top">
+                <span class="ticket-code">${esc(t.kode || "SKC-0000")}</span>
+                <span class="pill ${pillCls}">${esc(st)}</span>
+              </div>
+              <div class="ticket-meta">
+                <strong>${esc(t.nama || "-")}</strong> (${esc(t.peran || "Pelanggan")}) • ${esc(t.wilayah || "-")}
+                ${t.voucher ? • Voucher: <strong>${esc(t.voucher)}</strong> : ""}
+                ${t.kontak ? • WA: ${esc(t.kontak)} : ""} • ${esc(waktu)}
+              </div>
+              <p class="ticket-msg">${esc(t.keluhan || "")}</p>
+              <div class="ticket-actions">
+                <select class="status-select" data-id="${esc(t.id || "")}" data-kode="${esc(t.kode || "")}">
+                  <option value="Menunggu" ${st === "Menunggu" ? "selected" : ""}>Menunggu</option>
+                  <option value="Diproses" ${st === "Diproses" ? "selected" : ""}>Diproses</option>
+                  <option value="Selesai" ${st === "Selesai" ? "selected" : ""}>Selesai</option>
+                </select>
+                <button type="button" class="btn btn-danger btn-sm delete-btn" data-id="${esc(t.id || "")}" data-kode="${esc(t.kode || "")}">Hapus</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      ticketList.querySelectorAll(".status-select").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const id = sel.getAttribute("data-id");
+          const kode = sel.getAttribute("data-kode");
+          const target = allTickets.find((x) => (id ? x.id === id : x.kode === kode));
+          if (target) updateStatus(target, sel.value);
+        });
+      });
+
+      ticketList.querySelectorAll(".delete-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const kode = btn.getAttribute("data-kode");
+          const target = allTickets.find((x) => (id ? x.id === id : x.kode === kode));
+          if (target) deleteTicket(target);
+        });
+      });
+    }
+
+    async function applyAuthView() {
+      const creds = getAdminCreds();
+      if (!isLoggedIn()) {
+        loginGate.style.display = "block";
+        adminDashboard.style.display = "none";
+        return;
+      }
+
+      hideLoginError();
+      activeAdminLabel.textContent = creds.username;
+      newUsernameInput.value = creds.username;
+      newPasswordInput.value = "";
+
+      loginGate.style.display = "none";
+      adminDashboard.style.display = "block";
+
+      await fetchTickets();
+    }
+
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      hideLoginError();
+      const inputUser = (loginUsername.value || "").trim();
+      const inputPass = loginPassword.value || "";
+      const creds = getAdminCreds();
+
+      if (inputUser !== creds.username || inputPass !== creds.password) {
+        showLoginError("Username atau password salah.");
+        return;
+      }
+
+      setLoggedInState(true);
+      loginPassword.value = "";
+      applyAuthView();
+      showNotice("Login administrator berhasil.");
+    }
+
+    loginForm.addEventListener("submit", handleLoginSubmit);
+    loginSubmitBtn.addEventListener("click", handleLoginSubmit);
+
+    logoutBtn.addEventListener("click", () => {
+      setLoggedInState(false);
+      accountPanel.style.display = "none";
+      applyAuthView();
+      showNotice("Anda telah keluar dari dasbor admin.");
+    });
+
+    toggleAccountBtn.addEventListener("click", () => {
+      accountPanel.style.display = accountPanel.style.display === "none" ? "block" : "none";
+    });
+
+    saveCredsBtn.addEventListener("click", () => {
+      const u = newUsernameInput.value.trim();
+      const p = newPasswordInput.value;
+      if (!u || p.length < 6) {
+        showNotice("Username wajib diisi dan password minimal 6 karakter.");
+        return;
+      }
+      try {
+        localStorage.setItem(AUTH_CREDS_KEY, JSON.stringify({ username: u, password: p }));
+      } catch {}
+      activeAdminLabel.textContent = u;
+      newPasswordInput.value = "";
+      accountPanel.style.display = "none";
+      showNotice("Username dan password admin diperbarui.");
+    });
+
+    [searchInput, filterStatus, filterPeran, filterVoucher].forEach((el) => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    resetFilterBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      filterStatus.value = "";
+      filterPeran.value = "";
+      filterVoucher.value = "";
+      render();
+    });
+
+    syncBtn.addEventListener("click", async () => {
+      await fetchTickets();
+      showNotice("Data tiket diperbarui.");
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(allTickets, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = tiket-sinyal-kita-${new Date().toISOString().slice(0, 10)}.json;
+      a.click();
+      URL.revokeObjectURL(url);
+      showNotice("File JSON berhasil diunduh.");
+    });
+
+    if (broadcast) {
+      broadcast.onmessage = async (ev) => {
+        if (!ev || !ev.data) return;
+        if (isLoggedIn()) {
+          await fetchTickets();
+        }
+      };
+    }
+
+    window.addEventListener("storage", async (e) => {
+      if (e.key === LOCAL_TICKETS_KEY && isLoggedIn()) {
+        await fetchTickets();
+      }
+    });
+
+    applyAuthView();
+  </script>
+</body>
+</html>
