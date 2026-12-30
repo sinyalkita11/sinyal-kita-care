@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#312e81" />
-  <title>SINYAL KITA ADMIN — Dasbor Pengelolaan Tiket</title>
+  <meta name="theme-color" content="#1e1b4b" />
+  <title>SINYAL KITA ADMIN — Portal Login & Dasbor Tiket</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      --primary: #4338ca;
-      --primary-dark: #312e81;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
       --primary-soft: #eef2ff;
       --ok-bg: #dcfce7;
       --ok-ink: #166534;
@@ -21,10 +22,12 @@
       --warn-ink: #92400e;
       --info-bg: #dbeafe;
       --info-ink: #1e40af;
-      --danger-bg: #fee2e2;
-      --danger-ink: #991b1b;
-      --radius: 16px;
-      --shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14);
+      --err-bg: #fee2e2;
+      --err-ink: #991b1b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.16);
     }
 
     *, *::before, *::after {
@@ -39,27 +42,23 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.5;
     }
 
-    .header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 20px 16px 26px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+      color: #ffffff;
+      padding: 20px 16px 28px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 12px 24px -12px rgba(30, 27, 75, 0.4);
     }
 
-    .header-wrap {
-      max-width: 1040px;
+    .topbar-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -67,19 +66,20 @@
       flex-wrap: wrap;
     }
 
-    .header h1 {
+    .brand-title {
       margin: 0;
       font-size: 1.25rem;
       font-weight: 800;
+      letter-spacing: 0.01em;
     }
 
-    .header p {
+    .brand-sub {
       margin: 3px 0 0;
       font-size: 0.82rem;
-      color: #e0e7ff;
+      color: #c7d2fe;
     }
 
-    .sync-pill {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -87,8 +87,9 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
     }
 
     .dot {
@@ -96,15 +97,17 @@
       height: 8px;
       border-radius: 50%;
       background: #fbbf24;
+      flex-shrink: 0;
     }
 
     .dot.online {
       background: #4ade80;
     }
 
-    .main {
-      max-width: 1040px;
-      margin: -14px auto 40px;
+    /* Main Layout */
+    .container {
+      max-width: 1080px;
+      margin: -14px auto 44px;
       padding: 0 14px;
       display: flex;
       flex-direction: column;
@@ -112,43 +115,103 @@
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
       box-shadow: var(--shadow);
     }
 
+    /* Login Card */
+    .login-card {
+      max-width: 440px;
+      width: 100%;
+      margin: 12px auto 0;
+      padding: 24px 20px;
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .login-title {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .login-desc {
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .alert-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid #fca5a5;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-err.show {
+      display: block;
+    }
+
+    .hint-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px dashed #cbd5e1;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 760px) {
       .stats-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
     .stat-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
       box-shadow: var(--shadow);
     }
 
     .stat-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .stat-value {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 800;
       margin: 4px 0 2px;
       color: var(--ink);
@@ -159,6 +222,7 @@
       color: var(--muted);
     }
 
+    /* Sections & Forms */
     .card-head {
       display: flex;
       align-items: center;
@@ -180,13 +244,45 @@
       color: var(--muted);
     }
 
+    .session-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     .filter-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 10px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 760px) {
       .filter-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
@@ -199,25 +295,25 @@
     }
 
     label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     input, select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      background: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      background: #ffffff;
       color: var(--ink);
     }
 
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+      box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.14);
     }
 
     .btn-row {
@@ -232,21 +328,22 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 14px;
+      padding: 10px 15px;
       border: none;
-      border-radius: 10px;
-      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background-color 0.15s ease;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: var(--primary-hover);
     }
 
     .btn-soft {
@@ -255,17 +352,22 @@
       border: 1px solid #cbd5e1;
     }
 
+    .btn-soft:hover {
+      background: #e2e8f0;
+    }
+
     .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger-ink);
+      background: var(--err-bg);
+      color: var(--err-ink);
       border: 1px solid #fca5a5;
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.76rem;
+      padding: 6px 11px;
+      font-size: 0.78rem;
     }
 
+    /* Ticket List */
     .ticket-list {
       display: flex;
       flex-direction: column;
@@ -274,8 +376,8 @@
 
     .ticket-card {
       border: 1px solid var(--line);
-      background: #f8fafc;
-      border-radius: 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -331,7 +433,7 @@
 
     .ticket-actions select {
       width: auto;
-      min-width: 130px;
+      min-width: 135px;
       padding: 6px 10px;
       font-size: 0.78rem;
     }
@@ -342,7 +444,7 @@
       color: var(--muted);
       font-size: 0.86rem;
       border: 1px dashed #cbd5e1;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
     }
 
     .notice {
@@ -351,7 +453,7 @@
       bottom: 16px;
       transform: translateX(-50%);
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -368,132 +470,223 @@
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-wrap">
-      <div class="header-top">
-        <div>
-          <h1>SINYAL KITA ADMIN</h1>
-          <p>Dasbor Pengelolaan Tiket Pelanggan &amp; Agen</p>
-        </div>
-        <div class="sync-pill">
-          <span class="dot" id="syncDot"></span>
-          <span id="syncText">Mode Lokal</span>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 class="brand-title">SINYAL KITA ADMIN</h1>
+        <p class="brand-sub">Sistem Pengelolaan Tiket Gangguan Pelanggan &amp; Agen</p>
+      </div>
+      <div class="status-pill">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncText">Mode Lokal</span>
       </div>
     </div>
   </header>
 
-  <main class="main">
-    <!-- Pengaturan Koneksi Database Firebase -->
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">Koneksi Sinkronisasi Cloud (Firebase)</h2>
-          <p class="card-sub">Masukkan <strong>URL Firebase Realtime Database</strong> yang sama dengan halaman pelanggan (index.html).</p>
-        </div>
-        <button type="button" class="btn btn-soft btn-sm" id="toggleConfigBtn">Atur URL</button>
-      </div>
+  <main class="container">
+    <!-- Gerbang Login Admin -->
+    <section id="loginGate" class="card login-card" aria-label="Login Administrator">
+      <span class="login-badge">Akses Terbatas</span>
+      <h2 class="login-title">Masuk ke Dasbor Admin</h2>
+      <p class="login-desc">Masukkan username dan password administrator untuk mengelola tiket masuk.</p>
 
-      <div id="configPanel" style="display: none;">
+      <div id="loginError" class="alert-err"></div>
+
+      <form id="loginForm">
         <div class="field">
-          <label for="dbUrlInput">URL Firebase Realtime Database</label>
+          <label for="loginUsername">Username</label>
           <input
-            type="url"
-            id="dbUrlInput"
-            placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app"
+            type="text"
+            id="loginUsername"
+            placeholder="Masukkan username admin"
+            autocomplete="username"
+            required
           />
         </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Masukkan password admin"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="saveDbBtn">Simpan &amp; Sinkronkan</button>
-          <button type="button" class="btn btn-soft" id="clearDbBtn">Pakai Mode Lokal</button>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Dasbor</button>
         </div>
+      </form>
+
+      <div class="hint-box">
+        Kredensial awal: username <strong>admin</strong> • password <strong>sinyalkita123</strong><br />
+        (Dapat diubah setelah masuk melalui menu <strong>Pengaturan Akun</strong>).
       </div>
     </section>
 
-    <!-- Statistik Ringkas -->
-    <section class="stats-grid" aria-label="Ringkasan Status Tiket">
-      <div class="stat-card">
-        <div class="stat-label">Total Tiket</div>
-        <div class="stat-value" id="statTotal">0</div>
-        <div class="stat-sub">Semua laporan masuk</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Menunggu</div>
-        <div class="stat-value" id="statMenunggu" style="color: #b45309;">0</div>
-        <div class="stat-sub">Belum ditangani</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Diproses</div>
-        <div class="stat-value" id="statDiproses" style="color: #1d4ed8;">0</div>
-        <div class="stat-sub">Sedang ditangani</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Selesai</div>
-        <div class="stat-value" id="statSelesai" style="color: #15803d;">0</div>
-        <div class="stat-sub">Sudah tuntas</div>
-      </div>
-    </section>
+    <!-- Konten Dasbor Admin (Tampil Setelah Login Berhasil) -->
+    <div id="adminDashboard" style="display: none;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <!-- Baris Sesi Admin & Pengaturan -->
+        <section class="card">
+          <div class="session-bar">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="user-chip">Admin: <strong id="activeAdminLabel">admin</strong></span>
+              <span class="card-sub">Sesi administrator aktif</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-soft btn-sm" id="toggleAccountBtn">Pengaturan Akun</button>
+              <button type="button" class="btn btn-soft btn-sm" id="toggleCloudBtn">Koneksi Cloud</button>
+              <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Keluar</button>
+            </div>
+          </div>
 
-    <!-- Filter & Aksi -->
-    <section class="card">
-      <div class="filter-grid">
-        <div class="field">
-          <label for="searchInput">Cari Tiket / Nama / Keluhan</label>
-          <input type="text" id="searchInput" placeholder="SKC-..., nama, wilayah..." />
-        </div>
-        <div class="field">
-          <label for="filterStatus">Filter Status</label>
-          <select id="filterStatus">
-            <option value="">Semua Status</option>
-            <option value="Menunggu">Menunggu</option>
-            <option value="Diproses">Diproses</option>
-            <option value="Selesai">Selesai</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filterPeran">Filter Peran</label>
-          <select id="filterPeran">
-            <option value="">Semua Peran</option>
-            <option value="Pelanggan">Pelanggan</option>
-            <option value="Agen">Agen</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filterVoucher">Filter Kode Voucher</label>
-          <input type="text" id="filterVoucher" placeholder="Contoh: SKC01" />
-        </div>
-      </div>
+          <!-- Panel Ubah Username & Password -->
+          <div id="accountPanel" style="display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);">
+            <h3 class="card-title" style="margin-bottom: 10px;">Ubah Kredensial Login Admin</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="newUsernameInput">Username Baru</label>
+                <input type="text" id="newUsernameInput" placeholder="Contoh: admin" />
+              </div>
+              <div class="field">
+                <label for="newPasswordInput">Password Baru</label>
+                <input type="password" id="newPasswordInput" placeholder="Minimal 6 karakter" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="saveCredsBtn">Simpan Akun Baru</button>
+            </div>
+          </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn btn-soft" id="resetFilterBtn">Reset Filter</button>
-        <button type="button" class="btn btn-primary" id="syncBtn">Sinkronkan</button>
-        <button type="button" class="btn btn-soft" id="exportBtn">Ekspor JSON</button>
-      </div>
-    </section>
+          <!-- Panel URL Firebase Realtime Database -->
+          <div id="cloudPanel" style="display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);">
+            <h3 class="card-title" style="margin-bottom: 6px;">Sinkronisasi Firebase Realtime Database</h3>
+            <p class="card-sub" style="margin-bottom: 10px;">Gunakan URL Firebase yang sama dengan halaman pelanggan (<code>index.html</code>) pada path <code>/tickets.json</code>.</p>
+            <div class="field">
+              <label for="dbUrlInput">URL Firebase Realtime Database</label>
+              <input
+                type="url"
+                id="dbUrlInput"
+                placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app"
+              />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="saveDbBtn">Simpan &amp; Sinkronkan</button>
+              <button type="button" class="btn btn-soft" id="clearDbBtn">Mode Lokal</button>
+            </div>
+          </div>
+        </section>
 
-    <!-- Daftar Tiket -->
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">Daftar Laporan Masuk</h2>
-          <p class="card-sub" id="countLabel">Menampilkan 0 tiket</p>
-        </div>
-      </div>
+        <!-- Ringkasan Statistik -->
+        <section class="stats-grid" aria-label="Ringkasan Tiket">
+          <div class="stat-card">
+            <div class="stat-label">Total Tiket</div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-sub">Semua laporan masuk</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Menunggu</div>
+            <div class="stat-value" id="statMenunggu" style="color: #b45309;">0</div>
+            <div class="stat-sub">Belum ditangani</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Diproses</div>
+            <div class="stat-value" id="statDiproses" style="color: #1d4ed8;">0</div>
+            <div class="stat-sub">Sedang ditangani</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Selesai</div>
+            <div class="stat-value" id="statSelesai" style="color: #15803d;">0</div>
+            <div class="stat-sub">Sudah tuntas</div>
+          </div>
+        </section>
 
-      <div class="ticket-list" id="ticketList"></div>
-    </section>
+        <!-- Filter & Kontrol -->
+        <section class="card">
+          <div class="filter-grid">
+            <div class="field">
+              <label for="searchInput">Cari Tiket / Nama / Wilayah</label>
+              <input type="text" id="searchInput" placeholder="SKC-..., nama, keluhan..." />
+            </div>
+            <div class="field">
+              <label for="filterStatus">Filter Status</label>
+              <select id="filterStatus">
+                <option value="">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterPeran">Filter Peran</label>
+              <select id="filterPeran">
+                <option value="">Semua Peran</option>
+                <option value="Pelanggan">Pelanggan</option>
+                <option value="Agen">Agen</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterVoucher">Filter Kode Voucher</label>
+              <input type="text" id="filterVoucher" placeholder="Contoh: SKC01" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="resetFilterBtn">Reset Filter</button>
+            <button type="button" class="btn btn-primary" id="syncBtn">Sinkronkan</button>
+            <button type="button" class="btn btn-soft" id="exportBtn">Ekspor JSON</button>
+          </div>
+        </section>
+
+        <!-- Daftar Tiket -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Daftar Laporan Masuk</h2>
+              <p class="card-sub" id="countLabel">Menampilkan 0 tiket</p>
+            </div>
+          </div>
+          <div class="ticket-list" id="ticketList"></div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <div class="notice" id="notice"></div>
 
   <script>
+    const AUTH_CREDS_KEY = "sinyal_kita_admin_creds_v1";
+    const AUTH_SESSION_KEY = "sinyal_kita_admin_logged_in_v1";
     const DB_URL_KEY = "sinyal_kita_firebase_url_v1";
     const LOCAL_TICKETS_KEY = "sinyal_kita_tickets_sync_v1";
 
+    const DEFAULT_CREDS = {
+      username: "admin",
+      password: "sinyalkita123"
+    };
+
+    const loginGate = document.getElementById("loginGate");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const loginForm = document.getElementById("loginForm");
+    const loginUsername = document.getElementById("loginUsername");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginError = document.getElementById("loginError");
+    const activeAdminLabel = document.getElementById("activeAdminLabel");
+
+    const toggleAccountBtn = document.getElementById("toggleAccountBtn");
+    const accountPanel = document.getElementById("accountPanel");
+    const newUsernameInput = document.getElementById("newUsernameInput");
+    const newPasswordInput = document.getElementById("newPasswordInput");
+    const saveCredsBtn = document.getElementById("saveCredsBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
     const syncDot = document.getElementById("syncDot");
     const syncText = document.getElementById("syncText");
-    const toggleConfigBtn = document.getElementById("toggleConfigBtn");
-    const configPanel = document.getElementById("configPanel");
+    const toggleCloudBtn = document.getElementById("toggleCloudBtn");
+    const cloudPanel = document.getElementById("cloudPanel");
     const dbUrlInput = document.getElementById("dbUrlInput");
     const saveDbBtn = document.getElementById("saveDbBtn");
     const clearDbBtn = document.getElementById("clearDbBtn");
@@ -524,267 +717,24 @@
       window.__nTimer = setTimeout(() => notice.classList.remove("show"), 2600);
     }
 
-    function getDbBaseUrl() {
-      return (localStorage.getItem(DB_URL_KEY) || "").trim().replace(/\/+$/, "");
+    function showLoginError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.add("show");
     }
 
-    function updateSyncBadge(connected) {
-      const base = getDbBaseUrl();
-      if (!base) {
-        syncDot.classList.remove("online");
-        syncText.textContent = "Mode Lokal";
-        return;
-      }
-      if (connected) {
-        syncDot.classList.add("online");
-        syncText.textContent = "Sinkronisasi Real-time Aktif";
-      } else {
-        syncDot.classList.remove("online");
-        syncText.textContent = "Cloud (Cek Koneksi / URL)";
-      }
+    function hideLoginError() {
+      loginError.textContent = "";
+      loginError.classList.remove("show");
     }
 
-    function readLocal() {
+    function getAdminCreds() {
       try {
-        const raw = localStorage.getItem(LOCAL_TICKETS_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
+        const raw = localStorage.getItem(AUTH_CREDS_KEY);
+        if (!raw) return { ...DEFAULT_CREDS };
+        const parsed = JSON.parse(raw);
+        return {
+          username: String(parsed.username || DEFAULT_CREDS.username).trim(),
+          password: String(parsed.password || DEFAULT_CREDS.password)
+        };
       } catch {
-        return [];
-      }
-    }
-
-    function writeLocal(list) {
-      localStorage.setItem(LOCAL_TICKETS_KEY, JSON.stringify(list));
-    }
-
-    async function fetchTickets() {
-      const base = getDbBaseUrl();
-      if (!base) {
-        updateSyncBadge(false);
-        allTickets = readLocal();
-        render();
-        return;
-      }
-      try {
-        const res = await fetch(${base}/tickets.json);
-        if (!res.ok) throw new Error("Fetch failed");
-        const data = await res.json();
-        updateSyncBadge(true);
-        if (!data || typeof data !== "object") {
-          allTickets = [];
-        } else {
-          allTickets = Object.entries(data).map(([id, item]) => ({
-            id,
-            ...item
-          }));
-          allTickets.sort((a, b) => new Date(b.dibuatPada || 0) - new Date(a.dibuatPada || 0));
-        }
-        writeLocal(allTickets);
-      } catch {
-        updateSyncBadge(false);
-        allTickets = readLocal();
-        showNotice("Gagal memuat dari Firebase. Menampilkan data lokal.");
-      }
-      render();
-    }
-
-    async function updateStatus(ticket, newStatus) {
-      ticket.status = newStatus;
-      const base = getDbBaseUrl();
-      if (base && ticket.id) {
-        try {
-          await fetch(${base}/tickets/${encodeURIComponent(ticket.id)}.json, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status: newStatus })
-          });
-          updateSyncBadge(true);
-        } catch {
-          updateSyncBadge(false);
-          showNotice("Gagal update status ke cloud.");
-        }
-      }
-      writeLocal(allTickets);
-      render();
-      showNotice(Status ${ticket.kode || "tiket"} diubah ke ${newStatus}.);
-    }
-
-    async function deleteTicket(ticket) {
-      if (!confirm(Hapus tiket ${ticket.kode || ""}?)) return;
-      const base = getDbBaseUrl();
-      if (base && ticket.id) {
-        try {
-          await fetch(${base}/tickets/${encodeURIComponent(ticket.id)}.json, {
-            method: "DELETE"
-          });
-          updateSyncBadge(true);
-        } catch {
-          updateSyncBadge(false);
-          showNotice("Gagal menghapus dari cloud.");
-        }
-      }
-      allTickets = allTickets.filter((t) => (ticket.id ? t.id !== ticket.id : t.kode !== ticket.kode));
-      writeLocal(allTickets);
-      render();
-      showNotice("Tiket dihapus.");
-    }
-
-    function esc(str) {
-      const div = document.createElement("div");
-      div.textContent = str || "";
-      return div.innerHTML;
-    }
-
-    function render() {
-      const total = allTickets.length;
-      const menunggu = allTickets.filter((t) => (t.status || "Menunggu") === "Menunggu").length;
-      const diproses = allTickets.filter((t) => t.status === "Diproses").length;
-      const selesai = allTickets.filter((t) => t.status === "Selesai").length;
-
-      statTotal.textContent = total;
-      statMenunggu.textContent = menunggu;
-      statDiproses.textContent = diproses;
-      statSelesai.textContent = selesai;
-
-      const q = searchInput.value.trim().toLowerCase();
-      const stFilter = filterStatus.value;
-      const pFilter = filterPeran.value;
-      const vFilter = filterVoucher.value.trim().toUpperCase();
-
-      const filtered = allTickets.filter((t) => {
-        if (stFilter && (t.status || "Menunggu") !== stFilter) return false;
-        if (pFilter && (t.peran || "Pelanggan") !== pFilter) return false;
-        if (vFilter && !String(t.voucher || "").toUpperCase().includes(vFilter)) return false;
-        if (q) {
-          const hay = ${t.kode || ""} ${t.nama || ""} ${t.wilayah || ""} ${t.keluhan || ""} ${t.voucher || ""}.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      countLabel.textContent = Menampilkan ${filtered.length} dari ${total} tiket;
-
-      if (!filtered.length) {
-        ticketList.innerHTML = <div class="empty">Tidak ada tiket yang cocok dengan filter atau belum ada laporan masuk.</div>;
-        return;
-      }
-
-      ticketList.innerHTML = filtered
-        .map((t, idx) => {
-          const st = t.status || "Menunggu";
-          const pillCls =
-            st === "Selesai" ? "pill-selesai" : st === "Diproses" ? "pill-diproses" : "pill-menunggu";
-          const waktu = t.dibuatPada
-            ? new Date(t.dibuatPada).toLocaleString("id-ID", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-              })
-            : "-";
-
-          return `
-            <article class="ticket-card" data-key="${esc(t.id || t.kode || String(idx))}">
-              <div class="ticket-top">
-                <span class="ticket-code">${esc(t.kode || "SKC-0000")}</span>
-                <span class="pill ${pillCls}">${esc(st)}</span>
-              </div>
-              <div class="ticket-meta">
-                <strong>${esc(t.nama || "-")}</strong> (${esc(t.peran || "Pelanggan")}) • ${esc(t.wilayah || "-")}
-                ${t.voucher ? • Voucher: <strong>${esc(t.voucher)}</strong> : ""}
-                ${t.kontak ? • WA: ${esc(t.kontak)} : ""} • ${esc(waktu)}
-              </div>
-              <p class="ticket-msg">${esc(t.keluhan || "")}</p>
-              <div class="ticket-actions">
-                <select class="status-select" data-id="${esc(t.id || "")}" data-kode="${esc(t.kode || "")}">
-                  <option value="Menunggu" ${st === "Menunggu" ? "selected" : ""}>Menunggu</option>
-                  <option value="Diproses" ${st === "Diproses" ? "selected" : ""}>Diproses</option>
-                  <option value="Selesai" ${st === "Selesai" ? "selected" : ""}>Selesai</option>
-                </select>
-                <button type="button" class="btn btn-danger btn-sm delete-btn" data-id="${esc(t.id || "")}" data-kode="${esc(t.kode || "")}">Hapus</button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      ticketList.querySelectorAll(".status-select").forEach((sel) => {
-        sel.addEventListener("change", () => {
-          const id = sel.getAttribute("data-id");
-          const kode = sel.getAttribute("data-kode");
-          const target = allTickets.find((x) => (id ? x.id === id : x.kode === kode));
-          if (target) updateStatus(target, sel.value);
-        });
-      });
-
-      ticketList.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-id");
-          const kode = btn.getAttribute("data-kode");
-          const target = allTickets.find((x) => (id ? x.id === id : x.kode === kode));
-          if (target) deleteTicket(target);
-        });
-      });
-    }
-
-    toggleConfigBtn.addEventListener("click", () => {
-      configPanel.style.display = configPanel.style.display === "none" ? "block" : "none";
-    });
-
-    saveDbBtn.addEventListener("click", async () => {
-      const url = dbUrlInput.value.trim().replace(/\/+$/, "");
-      if (url) {
-        localStorage.setItem(DB_URL_KEY, url);
-      } else {
-        localStorage.removeItem(DB_URL_KEY);
-      }
-      await fetchTickets();
-      showNotice("URL Firebase disimpan & disinkronkan.");
-    });
-
-    clearDbBtn.addEventListener("click", () => {
-      localStorage.removeItem(DB_URL_KEY);
-      dbUrlInput.value = "";
-      updateSyncBadge(false);
-      allTickets = readLocal();
-      render();
-      showNotice("Beralih ke mode lokal.");
-    });
-
-    [searchInput, filterStatus, filterPeran, filterVoucher].forEach((el) => {
-      el.addEventListener("input", render);
-      el.addEventListener("change", render);
-    });
-
-    resetFilterBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      filterStatus.value = "";
-      filterPeran.value = "";
-      filterVoucher.value = "";
-      render();
-    });
-
-    syncBtn.addEventListener("click", async () => {
-      await fetchTickets();
-      showNotice("Data tiket diperbarui.");
-    });
-
-    exportBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(allTickets, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = tiket-sinyal-kita-${new Date().toISOString().slice(0, 10)}.json;
-      a.click();
-      URL.revokeObjectURL(url);
-      showNotice("File JSON berhasil diunduh.");
-    });
-
-    // Inisialisasi
-    dbUrlInput.value = getDbBaseUrl();
-    fetchTickets();
-  </script>
-</body>
-</html>
+        return { ...DEFAULT_CRE
