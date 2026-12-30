@@ -3,67 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#3730a3" />
-  <title>SINYAL KITA CARE — Layanan Pelanggan & Agen</title>
+  <meta name="theme-color" content="#312e81" />
+  <title>SINYAL KITA CARE — Masuk dengan Kode Voucher</title>
   <style>
     :root {
-      --bg-page: #f3f4f8;
-      --bg-card: #ffffff;
-      --bg-soft: #eef2ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
       --primary: #4338ca;
-      --primary-hover: #3730a3;
-      --primary-soft: #e0e7ff;
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --success-bg: #ecfdf5;
-      --success-text: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-text: #92400e;
-      --info-bg: #eff6ff;
-      --info-text: #1e40af;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 10px;
-      --shadow: 0 10px 25px -12px rgba(17, 24, 39, 0.12);
+      --primary-dark: #312e81;
+      --primary-soft: #eef2ff;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --info-bg: #dbeafe;
+      --info-ink: #1e40af;
+      --err-bg: #fee2e2;
+      --err-ink: #991b1b;
+      --radius: 16px;
+      --shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       min-width: 0;
     }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       overflow-x: hidden;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.45;
     }
 
-    /* Header Utama */
-    .topbar {
-      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #4f46e5 100%);
-      color: #ffffff;
-      padding: 20px 16px 24px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 12px 24px -10px rgba(49, 46, 129, 0.35);
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 16px 26px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
     }
 
-    .topbar-inner {
-      max-width: 960px;
+    .header-wrap {
+      max-width: 900px;
       margin: 0 auto;
-    }
-
-    .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,717 +61,824 @@
       flex-wrap: wrap;
     }
 
-    .brand-title {
+    .header h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
 
-    .brand-sub {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
+    .header p {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
       color: #e0e7ff;
     }
 
-    .status-pill {
+    .badge-top {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 600;
+      gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      white-space: nowrap;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
     }
 
-    .status-dot {
+    .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34d399;
-      flex-shrink: 0;
+      background: #fbbf24;
     }
 
-    /* Container Utama */
-    .container {
-      max-width: 960px;
-      margin: -12px auto 40px;
+    .dot.online {
+      background: #4ade80;
+    }
+
+    .main {
+      max-width: 900px;
+      margin: -12px auto 36px;
       padding: 0 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Kartu */
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 18px 16px;
       box-shadow: var(--shadow);
-      width: 100%;
     }
 
-    .card-header {
+    .gate-card {
+      max-width: 480px;
+      width: 100%;
+      margin: 14px auto 0;
+      padding: 22px 18px;
+    }
+
+    .gate-title {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .gate-desc {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .alert-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .alert-err.show {
+      display: block;
+    }
+
+    .card-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--text-main);
     }
 
-    .card-desc {
-      margin: 3px 0 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    /* Baris Voucher & Info Sesi */
-    .voucher-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .voucher-bar {
-        flex-direction: row;
-        align-items: center;
-      }
-
-      .voucher-bar .input-control {
-        flex: 1;
-      }
-
-      .voucher-bar .btn {
-        width: auto;
-        flex-shrink: 0;
-      }
-    }
-
-    .active-session {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-soft);
-      border: 1px solid #c7d2fe;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-    }
-
-    /* Form Grid Anti-Tumpuk */
-    .form-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
 
-    @media (min-width: 720px) {
-      .form-grid.two-col {
+    @media (min-width: 680px) {
+      .grid-2 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .field-group {
+    .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      width: 100%;
     }
 
     label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .input-control,
-    select.input-control,
-    textarea.input-control {
+    input, select, textarea {
       width: 100%;
-      max-width: 100%;
-      padding: 11px 13px;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
       font-size: 0.92rem;
-      color: var(--text-main);
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: var(--radius-md);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      color: var(--ink);
+      background: #fff;
     }
 
-    .input-control:focus,
-    select.input-control:focus,
-    textarea.input-control:focus {
+    input:focus, select:focus, textarea:focus {
+      outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
     }
 
-    textarea.input-control {
-      min-height: 115px;
+    textarea {
+      min-height: 105px;
       resize: vertical;
     }
 
-    /* Tag Keluhan Cepat */
-    .quick-tags {
+    .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 2px;
     }
 
-    .chip-btn {
-      display: inline-flex;
-      align-items: center;
-      background: #f9fafb;
-      color: #374151;
-      border: 1px solid #d1d5db;
+    .tag {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 6px 11px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .chip-btn:hover,
-    .chip-btn.active {
+    .tag.active {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    /* Tombol */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .actions {
+        flex-direction: row;
+        justify-content: flex-end;
+      }
+      .actions .btn {
+        width: auto;
+      }
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
-      min-height: 46px;
-      padding: 11px 16px;
+      min-height: 44px;
+      padding: 10px 16px;
       border: none;
-      border-radius: var(--radius-md);
-      font-size: 0.92rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.05s ease;
-      text-decoration: none;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--primary-dark);
     }
 
-    .btn-secondary {
-      background: #f3f4f6;
-      color: #1f2937;
-      border: 1px solid #d1d5db;
-    }
-
-    .btn-secondary:hover {
-      background: #e5e7eb;
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
     }
 
     .btn-sm {
       width: auto;
       min-height: 34px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 0.76rem;
     }
 
-    .submit-bar {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    .voucher-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .ticket-box {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    @media (min-width: 640px) {
-      .submit-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .submit-bar .btn-primary {
-        width: auto;
-        min-width: 210px;
-      }
-    }
-
-    /* Daftar Tiket */
-    .ticket-list {
+    .ticket {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .ticket-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      background: #fafafa;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .ticket-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .ticket-code {
+    .code {
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--primary);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
+    .pill {
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
-    .badge-menunggu {
-      background: var(--warn-bg);
-      color: var(--warn-text);
+    .pill-menunggu { background: var(--warn-bg); color: var(--warn-ink); }
+    .pill-diproses { background: var(--info-bg); color: var(--info-ink); }
+    .pill-selesai  { background: var(--ok-bg); color: var(--ok-ink); }
+
+    .meta {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    .badge-diproses {
-      background: var(--info-bg);
-      color: var(--info-text);
-    }
-
-    .badge-selesai {
-      background: var(--success-bg);
-      color: var(--success-text);
-    }
-
-    .ticket-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .ticket-msg {
+    .desc {
       margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-main);
+      font-size: 0.86rem;
       word-break: break-word;
     }
 
-    .empty-state {
+    .empty {
       text-align: center;
-      padding: 24px 12px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      border: 1px dashed #d1d5db;
-      border-radius: var(--radius-md);
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
     }
 
-    .toast {
+    .notice {
       position: fixed;
-      bottom: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(24px);
-      background: #111827;
-      color: #ffffff;
-      padding: 10px 16px;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 999;
-      max-width: calc(100% - 28px);
+      display: none;
+      z-index: 99;
+      max-width: calc(100% - 24px);
       text-align: center;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .notice.show {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div>
-          <h1 class="brand-title">SINYAL KITA CARE</h1>
-          <p class="brand-sub">Portal Pengaduan &amp; Pemantauan Tiket Pelanggan &amp; Agen</p>
-        </div>
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>Layanan Aktif</span>
-        </div>
+  <header class="header">
+    <div class="header-wrap">
+      <div>
+        <h1>SINYAL KITA CARE</h1>
+        <p>Portal Layanan Pelanggan &amp; Agen</p>
+      </div>
+      <div class="badge-top">
+        <span class="dot" id="syncDot"></span>
+        <span id="syncText">Mode Lokal</span>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Kartu Akses Kode Voucher -->
-    <section class="card" aria-label="Akses Voucher Pelanggan dan Agen">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Akses Voucher Pelanggan / Agen</h2>
-          <p class="card-desc">Masukkan kode voucher agar nama, peran, dan riwayat tiket tersimpan otomatis di perangkat ini.</p>
-        </div>
-      </div>
+  <main class="main">
+    <!-- Gerbang Masuk Wajib Kode Voucher -->
+    <section id="voucherGate" class="card gate-card" aria-label="Verifikasi Kode Voucher">
+      <h2 class="gate-title">Masuk dengan Kode Voucher</h2>
+      <p class="gate-desc">Masukkan kode voucher pelanggan atau agen terlebih dahulu untuk membuka dasbor laporan dan riwayat tiket.</p>
 
-      <div class="voucher-bar">
-        <input
-          type="text"
-          id="voucherInput"
-          class="input-control"
-          placeholder="Contoh: SKC01 atau AGEN-01"
-          maxlength="32"
-        />
-        <button type="button" id="applyVoucherBtn" class="btn btn-secondary">Gunakan Voucher</button>
-      </div>
+      <div id="gateError" class="alert-err"></div>
 
-      <div id="sessionInfo" class="active-session" style="display: none;">
-        <div>
-          Voucher aktif: <strong id="activeVoucherLabel">-</strong>
-        </div>
-        <button type="button" id="clearVoucherBtn" class="btn btn-secondary btn-sm">Ganti Voucher</button>
-      </div>
-    </section>
-
-    <!-- Kartu Form Laporan Keluhan -->
-    <section class="card" aria-label="Formulir Laporan Gangguan">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Buat Laporan Tiket Baru</h2>
-          <p class="card-desc">Isi data singkat di bawah ini lalu tekan <strong>Kirim Laporan</strong>.</p>
-        </div>
-      </div>
-
-      <form id="ticketForm">
-        <div class="form-grid two-col">
-          <div class="field-group">
-            <label for="namaPelapor">Nama Pelanggan / Agen *</label>
-            <input
-              type="text"
-              id="namaPelapor"
-              class="input-control"
-              placeholder="Contoh: Budi Santoso / Loket Maju"
-              required
-            />
-          </div>
-
-          <div class="field-group">
-            <label for="peranPelapor">Peran *</label>
-            <select id="peranPelapor" class="input-control" required>
-              <option value="Pelanggan">Pelanggan</option>
-              <option value="Agen">Agen</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-grid two-col" style="margin-top: 14px;">
-          <div class="field-group">
-            <label for="wilayahInput">Wilayah / Lokasi *</label>
-            <input
-              type="text"
-              id="wilayahInput"
-              class="input-control"
-              placeholder="Contoh: Pringgabaya / Dusun Aikmel"
-              required
-            />
-          </div>
-
-          <div class="field-group">
-            <label for="kontakInput">No. WhatsApp Aktif (Opsional)</label>
-            <input
-              type="tel"
-              id="kontakInput"
-              class="input-control"
-              placeholder="Contoh: 0812xxxxxxxx"
-            />
-          </div>
-        </div>
-
-        <div class="field-group" style="margin-top: 14px;">
-          <label>Pilih Gangguan Cepat (Opsional)</label>
-          <div class="quick-tags" id="quickTags">
-            <button type="button" class="chip-btn" data-text="Koneksi internet terputus / LOS merah.">LOS Merah / Putus</button>
-            <button type="button" class="chip-btn" data-text="Kecepatan internet melambat drastis.">Internet Lambat</button>
-            <button type="button" class="chip-btn" data-text="Lampu indikator router berkedip / mati.">Router Bermasalah</button>
-            <button type="button" class="chip-btn" data-text="Kendala transaksi atau aktivasi voucher agen.">Kendala Agen/Voucher</button>
-          </div>
-        </div>
-
-        <div class="field-group" style="margin-top: 14px;">
-          <label for="detailKeluhan">Detail Keluhan / Kronologi Gangguan *</label>
-          <textarea
-            id="detailKeluhan"
-            class="input-control"
-            placeholder="Jelaskan kendala yang dialami sejak kapan dan kondisi lampu indikator perangkat..."
+      <form id="voucherLoginForm">
+        <div class="field">
+          <label for="gateVoucherInput">Kode Voucher *</label>
+          <input
+            type="text"
+            id="gateVoucherInput"
+            placeholder="Contoh: SKC01 atau AGEN01"
+            maxlength="32"
+            autocomplete="off"
             required
-          ></textarea>
+          />
         </div>
 
-        <div class="submit-bar">
-          <span class="card-desc" style="margin: 0;">Tiket akan mendapat nomor antrean otomatis setelah dikirim.</span>
-          <button type="submit" id="submitBtn" class="btn btn-primary">Kirim Laporan</button>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Masuk ke Dasbor</button>
         </div>
       </form>
     </section>
 
-    <!-- Kartu Riwayat Tiket -->
-    <section class="card" aria-label="Riwayat Tiket Terkirim">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Riwayat Tiket Anda</h2>
-          <p class="card-desc">Menampilkan tiket yang dikirim dari perangkat ini.</p>
-        </div>
-        <button type="button" id="refreshTicketsBtn" class="btn btn-secondary btn-sm">Muat Ulang</button>
-      </div>
+    <!-- Konten Dasbor (Terbuka Setelah Voucher Valid) -->
+    <div id="customerDashboard" style="display: none;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <!-- Baris Status Voucher & Keluar -->
+        <section class="card">
+          <div class="card-head" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="voucher-chip">Voucher Aktif: <span id="activeVoucherText">-</span></span>
+              <span class="card-sub">Sesi pelanggan/agen terverifikasi</span>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="logoutVoucherBtn">Ganti Voucher</button>
+          </div>
+        </section>
 
-      <div id="ticketList" class="ticket-list"></div>
-    </section>
+        <!-- Pengaturan Sinkronisasi Cloud -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Sinkronisasi ke Web Admin</h2>
+              <p class="card-sub">Hubungkan URL Firebase Realtime Database yang sama dengan web admin agar tiket masuk otomatis.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="toggleCloudBtn">Atur URL</button>
+          </div>
+
+          <div id="cloudPanel" style="display: none;">
+            <div class="field">
+              <label for="dbUrlInput">URL Firebase Realtime Database</label>
+              <input
+                type="url"
+                id="dbUrlInput"
+                placeholder="https://nama-proyek-default-rtdb.firebaseio.com"
+              />
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-soft" id="clearDbBtn">Mode Lokal</button>
+              <button type="button" class="btn btn-primary" id="saveDbBtn">Simpan &amp; Sinkronkan</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Formulir Pelanggan / Agen -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Kirim Laporan Gangguan</h2>
+              <p class="card-sub">Lengkapi kolom di bawah lalu klik <strong>Kirim Laporan</strong>.</p>
+            </div>
+          </div>
+
+          <form id="reportForm">
+            <div class="grid-2">
+              <div class="field">
+                <label for="namaInput">Nama Pelanggan / Agen *</label>
+                <input type="text" id="namaInput" placeholder="Contoh: Ahmad / Konter Jaya" required />
+              </div>
+
+              <div class="field">
+                <label for="peranInput">Peran *</label>
+                <select id="peranInput" required>
+                  <option value="Pelanggan">Pelanggan</option>
+                  <option value="Agen">Agen</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 12px;">
+              <div class="field">
+                <label for="wilayahInput">Wilayah / Lokasi *</label>
+                <input type="text" id="wilayahInput" placeholder="Contoh: Pringgabaya" required />
+              </div>
+
+              <div class="field">
+                <label for="kontakInput">No. WhatsApp Aktif (Opsional)</label>
+                <input type="tel" id="kontakInput" placeholder="Contoh: 0812xxxxxxxx" />
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 12px;">
+              <label>Kendala Cepat</label>
+              <div class="tags" id="quickTags">
+                <button type="button" class="tag" data-msg="Koneksi terputus / indikator LOS merah.">LOS Merah</button>
+                <button type="button" class="tag" data-msg="Internet sangat lambat / RTO.">Internet Lambat</button>
+                <button type="button" class="tag" data-msg="Perangkat router mati atau tidak merespons.">Router Bermasalah</button>
+                <button type="button" class="tag" data-msg="Kendala aktivasi atau transaksi voucher agen.">Voucher Agen</button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 12px;">
+              <label for="keluhanInput">Detail Keluhan *</label>
+              <textarea
+                id="keluhanInput"
+                placeholder="Tuliskan keluhan Anda secara jelas..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Kirim Laporan</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Riwayat Tiket -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Riwayat Tiket</h2>
+              <p class="card-sub">Menampilkan tiket sesuai voucher atau perangkat ini.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="refreshBtn">Sinkronkan</button>
+          </div>
+
+          <div class="ticket-box" id="ticketBox"></div>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="notice" id="notice"></div>
 
   <script>
-    const STORAGE_TICKETS_KEY = "sinyal_kita_tickets_v1";
-    const STORAGE_VOUCHER_KEY = "sinyal_kita_active_voucher_v1";
+    // Jika ingin membatasi hanya kode voucher tertentu, isi daftar di bawah (misal: ["SKC01", "SKC02", "AGEN01"]).
+    // Jika dikosongkan ([]), format kode voucher minimal 3 karakter huruf/angka/tanda hubung akan diterima.
+    const ALLOWED_VOUCHERS = [];
 
-    const voucherInput = document.getElementById("voucherInput");
-    const applyVoucherBtn = document.getElementById("applyVoucherBtn");
-    const clearVoucherBtn = document.getElementById("clearVoucherBtn");
-    const sessionInfo = document.getElementById("sessionInfo");
-    const activeVoucherLabel = document.getElementById("activeVoucherLabel");
+    const SESSION_VOUCHER_KEY = "sinyal_kita_verified_voucher_v1";
+    const LOCAL_TICKETS_KEY = "sinyal_kita_tickets_sync_v1";
+    const DB_URL_KEY = "sinyal_kita_firebase_url_v1";
 
-    const ticketForm = document.getElementById("ticketForm");
-    const namaPelapor = document.getElementById("namaPelapor");
-    const peranPelapor = document.getElementById("peranPelapor");
+    const voucherGate = document.getElementById("voucherGate");
+    const customerDashboard = document.getElementById("customerDashboard");
+    const voucherLoginForm = document.getElementById("voucherLoginForm");
+    const gateVoucherInput = document.getElementById("gateVoucherInput");
+    const gateError = document.getElementById("gateError");
+    const activeVoucherText = document.getElementById("activeVoucherText");
+    const logoutVoucherBtn = document.getElementById("logoutVoucherBtn");
+
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
+    const toggleCloudBtn = document.getElementById("toggleCloudBtn");
+    const cloudPanel = document.getElementById("cloudPanel");
+    const dbUrlInput = document.getElementById("dbUrlInput");
+    const saveDbBtn = document.getElementById("saveDbBtn");
+    const clearDbBtn = document.getElementById("clearDbBtn");
+
+    const reportForm = document.getElementById("reportForm");
+    const namaInput = document.getElementById("namaInput");
+    const peranInput = document.getElementById("peranInput");
     const wilayahInput = document.getElementById("wilayahInput");
     const kontakInput = document.getElementById("kontakInput");
-    const detailKeluhan = document.getElementById("detailKeluhan");
+    const keluhanInput = document.getElementById("keluhanInput");
     const quickTags = document.getElementById("quickTags");
+    const ticketBox = document.getElementById("ticketBox");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const notice = document.getElementById("notice");
 
-    const ticketList = document.getElementById("ticketList");
-    const refreshTicketsBtn = document.getElementById("refreshTicketsBtn");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toastEl.classList.remove("show");
-      }, 2600);
+    function showNotice(msg) {
+      notice.textContent = msg;
+      notice.classList.add("show");
+      clearTimeout(window.__noticeTimer);
+      window.__noticeTimer = setTimeout(() => notice.classList.remove("show"), 2600);
     }
 
-    function loadTickets() {
+    function showGateError(msg) {
+      gateError.textContent = msg;
+      gateError.classList.add("show");
+    }
+
+    function hideGateError() {
+      gateError.textContent = "";
+      gateError.classList.remove("show");
+    }
+
+    function isValidVoucher(code) {
+      const clean = code.trim().toUpperCase();
+      if (!/^[A-Z0-9_-]{3,32}$/.test(clean)) {
+        return { ok: false, reason: "Kode voucher minimal 3 karakter (huruf, angka, atau tanda hubung)." };
+      }
+      if (Array.isArray(ALLOWED_VOUCHERS) && ALLOWED_VOUCHERS.length > 0) {
+        const allowedSet = new Set(ALLOWED_VOUCHERS.map((v) => String(v).trim().toUpperCase()));
+        if (!allowedSet.has(clean)) {
+          return { ok: false, reason: "Kode voucher tidak terdaftar atau tidak aktif." };
+        }
+      }
+      return { ok: true, code: clean };
+    }
+
+    function getVerifiedVoucher() {
+      return (sessionStorage.getItem(SESSION_VOUCHER_KEY) || "").trim().toUpperCase();
+    }
+
+    function getDbBaseUrl() {
+      return (localStorage.getItem(DB_URL_KEY) || "").trim().replace(/\/+$/, "");
+    }
+
+    function updateSyncBadge(connected) {
+      const base = getDbBaseUrl();
+      if (!base) {
+        syncDot.classList.remove("online");
+        syncText.textContent = "Mode Lokal";
+        return;
+      }
+      if (connected) {
+        syncDot.classList.add("online");
+        syncText.textContent = "Tersinkron Cloud";
+      } else {
+        syncDot.classList.remove("online");
+        syncText.textContent = "Cloud (Cek Koneksi)";
+      }
+    }
+
+    function readLocalTickets() {
       try {
-        const raw = localStorage.getItem(STORAGE_TICKETS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
+        const raw = localStorage.getItem(LOCAL_TICKETS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
         return [];
       }
     }
 
-    function saveTickets(tickets) {
-      localStorage.setItem(STORAGE_TICKETS_KEY, JSON.stringify(tickets));
+    function writeLocalTickets(list) {
+      localStorage.setItem(LOCAL_TICKETS_KEY, JSON.stringify(list));
     }
 
-    function generateTicketCode() {
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return SKC-${num};
+    async function fetchCloudTickets() {
+      const base = getDbBaseUrl();
+      if (!base) {
+        updateSyncBadge(false);
+        return readLocalTickets();
+      }
+      try {
+        const res = await fetch(${base}/tickets.json);
+        if (!res.ok) throw new Error("Fetch failed");
+        const data = await res.json();
+        updateSyncBadge(true);
+        if (!data || typeof data !== "object") {
+          writeLocalTickets([]);
+          return [];
+        }
+        const arr = Object.entries(data).map(([id, item]) => ({ id, ...item }));
+        arr.sort((a, b) => new Date(b.dibuatPada || 0) - new Date(a.dibuatPada || 0));
+        writeLocalTickets(arr);
+        return arr;
+      } catch {
+        updateSyncBadge(false);
+        return readLocalTickets();
+      }
     }
 
-    function formatDateId(isoString) {
-      const d = new Date(isoString);
-      if (Number.isNaN(d.getTime())) return isoString;
-      return d.toLocaleString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+    async function pushCloudTicket(ticket) {
+      const base = getDbBaseUrl();
+      if (!base) return false;
+      try {
+        const res = await fetch(${base}/tickets.json, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(ticket)
+        });
+        if (!res.ok) throw new Error("Post failed");
+        updateSyncBadge(true);
+        return true;
+      } catch {
+        updateSyncBadge(false);
+        return false;
+      }
     }
 
-    function escapeHtml(text) {
+    function esc(str) {
       const div = document.createElement("div");
-      div.textContent = text;
+      div.textContent = str || "";
       return div.innerHTML;
     }
 
-    function renderVoucherSession() {
-      const savedVoucher = localStorage.getItem(STORAGE_VOUCHER_KEY) || "";
-      if (savedVoucher) {
-        activeVoucherLabel.textContent = savedVoucher;
-        voucherInput.value = savedVoucher;
-        sessionInfo.style.display = "flex";
-      } else {
-        sessionInfo.style.display = "none";
-      }
-    }
+    function renderTickets(list) {
+      const currentVoucher = getVerifiedVoucher();
+      const filtered = currentVoucher
+        ? list.filter((t) => !t.voucher || String(t.voucher).toUpperCase() === currentVoucher)
+        : list;
 
-    function renderTickets() {
-      const tickets = loadTickets();
-      if (!tickets.length) {
-        ticketList.innerHTML = <div class="empty-state">Belum ada tiket yang dikirim di perangkat ini.</div>;
+      if (!filtered.length) {
+        ticketBox.innerHTML = <div class="empty">Belum ada tiket untuk voucher ini.</div>;
         return;
       }
 
-      ticketList.innerHTML = tickets
-        .slice()
-        .reverse()
+      ticketBox.innerHTML = filtered
         .map((t) => {
-          const status = t.status || "Menunggu";
-          const badgeClass =
-            status === "Selesai"
-              ? "badge-selesai"
-              : status === "Diproses"
-              ? "badge-diproses"
-              : "badge-menunggu";
+          const st = t.status || "Menunggu";
+          const pillCls =
+            st === "Selesai" ? "pill-selesai" : st === "Diproses" ? "pill-diproses" : "pill-menunggu";
+          const waktu = t.dibuatPada
+            ? new Date(t.dibuatPada).toLocaleString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit"
+              })
+            : "-";
 
           return `
-            <article class="ticket-item">
+            <article class="ticket">
               <div class="ticket-top">
-                <span class="ticket-code">${escapeHtml(t.kode || "SKC-0000")}</span>
-                <span class="badge ${badgeClass}">${escapeHtml(status)}</span>
+                <span class="code">${esc(t.kode || "SKC-0000")}</span>
+                <span class="pill ${pillCls}">${esc(st)}</span>
               </div>
-              <div class="ticket-meta">
-                <strong>${escapeHtml(t.nama || "-")}</strong> (${escapeHtml(t.peran || "Pelanggan")}) • ${escapeHtml(t.wilayah || "-")}
-                ${t.voucher ? • Voucher: <strong>${escapeHtml(t.voucher)}</strong> : ""}
+              <div class="meta">
+                <strong>${esc(t.nama)}</strong> (${esc(t.peran || "Pelanggan")}) • ${esc(t.wilayah)}
+                ${t.voucher ? • Voucher: <strong>${esc(t.voucher)}</strong> : ""} • ${esc(waktu)}
               </div>
-              <p class="ticket-msg">${escapeHtml(t.keluhan || "")}</p>
-              <div class="ticket-meta">${escapeHtml(formatDateId(t.dibuatPada || new Date().toISOString()))}</div>
+              <p class="desc">${esc(t.keluhan)}</p>
             </article>
           `;
         })
         .join("");
     }
 
-    applyVoucherBtn.addEventListener("click", () => {
-      const code = voucherInput.value.trim().toUpperCase();
-      if (!code) {
-        showToast("Masukkan kode voucher terlebih dahulu.");
+    async function syncViewState() {
+      const verified = getVerifiedVoucher();
+      if (!verified) {
+        voucherGate.style.display = "block";
+        customerDashboard.style.display = "none";
         return;
       }
-      localStorage.setItem(STORAGE_VOUCHER_KEY, code);
-      renderVoucherSession();
-      showToast(Voucher ${code} aktif digunakan.);
+
+      hideGateError();
+      activeVoucherText.textContent = verified;
+      voucherGate.style.display = "none";
+      customerDashboard.style.display = "block";
+
+      renderTickets(readLocalTickets());
+      if (getDbBaseUrl()) {
+        const cloudList = await fetchCloudTickets();
+        renderTickets(cloudList);
+      } else {
+        updateSyncBadge(false);
+      }
+    }
+
+    voucherLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideGateError();
+      const check = isValidVoucher(gateVoucherInput.value);
+      if (!check.ok) {
+        showGateError(check.reason);
+        return;
+      }
+      sessionStorage.setItem(SESSION_VOUCHER_KEY, check.code);
+      gateVoucherInput.value = "";
+      await syncViewState();
+      showNotice(Masuk dengan voucher ${check.code}.);
     });
 
-    clearVoucherBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_VOUCHER_KEY);
-      voucherInput.value = "";
-      renderVoucherSession();
-      showToast("Voucher dilepas.");
+    logoutVoucherBtn.addEventListener("click", async () => {
+      sessionStorage.removeItem(SESSION_VOUCHER_KEY);
+      await syncViewState();
+      showNotice("Silakan masukkan kode voucher untuk masuk kembali.");
+    });
+
+    toggleCloudBtn.addEventListener("click", () => {
+      cloudPanel.style.display = cloudPanel.style.display === "none" ? "block" : "none";
+    });
+
+    saveDbBtn.addEventListener("click", async () => {
+      const url = dbUrlInput.value.trim().replace(/\/+$/, "");
+      if (url) {
+        localStorage.setItem(DB_URL_KEY, url);
+      } else {
+        localStorage.removeItem(DB_URL_KEY);
+      }
+      const list = await fetchCloudTickets();
+      renderTickets(list);
+      showNotice("Pengaturan sinkronisasi disimpan.");
+    });
+
+    clearDbBtn.addEventListener("click", () => {
+      localStorage.removeItem(DB_URL_KEY);
+      dbUrlInput.value = "";
+      updateSyncBadge(false);
+      renderTickets(readLocalTickets());
+      showNotice("Kembali ke mode lokal.");
     });
 
     quickTags.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip-btn");
+      const btn = e.target.closest(".tag");
       if (!btn) return;
-
-      const isActive = btn.classList.contains("active");
-      quickTags.querySelectorAll(".chip-btn").forEach((el) => el.classList.remove("active"));
-
-      if (!isActive) {
-        btn.classList.add("active");
-        const preset = btn.getAttribute("data-text") || "";
-        if (!detailKeluhan.value.trim()) {
-          detailKeluhan.value = preset;
-        } else if (!detailKeluhan.value.includes(preset)) {
-          detailKeluhan.value = ${preset} ${detailKeluhan.value.trim()};
-        }
+      btn.classList.toggle("active");
+      const msg = btn.getAttribute("data-msg") || "";
+      if (btn.classList.contains("active") && !keluhanInput.value.includes(msg)) {
+        keluhanInput.value = keluhanInput.value.trim()
+          ? ${keluhanInput.value.trim()} ${msg}
+          : msg;
       }
     });
 
-    ticketForm.addEventListener("submit", (e) => {
+    reportForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-
-      const nama = namaPelapor.value.trim();
-      const peran = peranPelapor.value;
-      const wilayah = wilayahInput.value.trim();
-      const kontak = kontakInput.value.trim();
-      const keluhan = detailKeluhan.value.trim();
-      const voucher = (localStorage.getItem(STORAGE_VOUCHER_KEY) || voucherInput.value.trim()).toUpperCase();
-
-      if (!nama || !wilayah || !keluhan) {
-        showToast("Lengkapi nama, wilayah, dan detail keluhan.");
+      const voucher = getVerifiedVoucher();
+      if (!voucher) {
+        await syncViewState();
+        showNotice("Masukkan kode voucher terlebih dahulu.");
         return;
       }
 
-      if (voucher) {
-        localStorage.setItem(STORAGE_VOUCHER_KEY, voucher);
-        renderVoucherSession();
+      const nama = namaInput.value.trim();
+      const peran = peranInput.value;
+      const wilayah = wilayahInput.value.trim();
+      const kontak = kontakInput.value.trim();
+      const keluhan = keluhanInput.value.trim();
+
+      if (!nama || !wilayah || !keluhan) {
+        showNotice("Lengkapi nama, wilayah, dan detail keluhan.");
+        return;
       }
 
-      const newTicket = {
-        kode: generateTicketCode(),
+      const ticket = {
+        kode: SKC-${Math.floor(1000 + Math.random() * 9000)},
+        voucher,
         nama,
         peran,
         wilayah,
         kontak,
-        voucher,
         keluhan,
         status: "Menunggu",
         dibuatPada: new Date().toISOString()
       };
 
-      const existing = loadTickets();
-      existing.push(newTicket);
-      saveTickets(existing);
+      const synced = await pushCloudTicket(ticket);
+      const localList = readLocalTickets();
+      localList.unshift(ticket);
+      writeLocalTickets(localList);
 
-      detailKeluhan.value = "";
-      quickTags.querySelectorAll(".chip-btn").forEach((el) => el.classList.remove("active"));
+      const latest = synced ? await fetchCloudTickets() : localList;
+      renderTickets(latest);
 
-      renderTickets();
-      showToast(Laporan ${newTicket.kode} berhasil dikirim.);
+      keluhanInput.value = "";
+      quickTags.querySelectorAll(".tag").forEach((el) => el.classList.remove("active"));
+
+      showNotice(
+        synced
+          ? Tiket ${ticket.kode} terkirim & tersinkron ke admin.
+          : Tiket ${ticket.kode} tersimpan lokal.
+      );
     });
 
-    refreshTicketsBtn.addEventListener("click", () => {
-      renderTickets();
-      showToast("Daftar tiket diperbarui.");
+    refreshBtn.addEventListener("click", async () => {
+      const list = await fetchCloudTickets();
+      renderTickets(list);
+      showNotice("Riwayat tiket diperbarui.");
     });
 
-    renderVoucherSession();
-    renderTickets();
+    dbUrlInput.value = getDbBaseUrl();
+    syncViewState();
   </script>
 </body>
 </html>
